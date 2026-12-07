@@ -5,97 +5,143 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Interview Prep Trainer</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181715" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f7f9; --card:#ffffff; --ink:#1b2330; --muted:#5d6878; --line:#e3e7ee;
-  --accent:#1f5fd1; --accent-soft:#e8f0fd; --ok:#1d8a4e; --ok-soft:#e5f5ec;
-  --warn:#b26a00; --warn-soft:#fdf3e1; --bad:#c23b3b; --bad-soft:#fbe9e9;
-  --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.05);
+  --bg:#faf9f5; --card:#fffefb; --soft:#f3efe7; --ink:#141413; --body:#3d3d3a; --muted:#6c6a64; --line:#e6dfd8; --line-strong:#d3cabe;
+  --accent:#a9502c; --accent-ink:#ffffff; --accent-soft:#f6e9e1;
+  --ok:#2f7a4f; --warn:#9a5d0a; --bad:#b3412f;
+  --serif:"Newsreader", Georgia, "Times New Roman", serif;
+  --sans:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0f141b; --card:#171e28; --ink:#e7ebf1; --muted:#9aa5b5; --line:#273140;
-    --accent:#6ea0ff; --accent-soft:#1c2a44; --ok:#4cc488; --ok-soft:#16301f;
-    --warn:#f0b04a; --warn-soft:#33270f; --bad:#ef7676; --bad-soft:#3a1a1a;
-    --shadow:none;
+    --bg:#181715; --card:#1f1e1b; --soft:#252320; --ink:#faf9f5; --body:#d9d6cf; --muted:#a09d96; --line:#34312c; --line-strong:#4a463f;
+    --accent:#e08a63; --accent-ink:#181715; --accent-soft:#33251e;
+    --ok:#6cc08f; --warn:#e0a85a; --bad:#ec8a78; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0f141b; --card:#171e28; --ink:#e7ebf1; --muted:#9aa5b5; --line:#273140;
-  --accent:#6ea0ff; --accent-soft:#1c2a44; --ok:#4cc488; --ok-soft:#16301f;
-  --warn:#f0b04a; --warn-soft:#33270f; --bad:#ef7676; --bad-soft:#3a1a1a;
-  --shadow:none;
+  --bg:#181715; --card:#1f1e1b; --soft:#252320; --ink:#faf9f5; --body:#d9d6cf; --muted:#a09d96; --line:#34312c; --line-strong:#4a463f;
+  --accent:#e08a63; --accent-ink:#181715; --accent-soft:#33251e;
+  --ok:#6cc08f; --warn:#e0a85a; --bad:#ec8a78; color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55;font-size:16px}
-.wrap{max-width:980px;margin:0 auto;padding:20px 16px 80px}
-header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
-h1{font-size:1.55rem;margin:0;letter-spacing:-.01em}
-.sub{color:var(--muted);font-size:.92rem;margin-top:2px}
-.countdown{font-size:.85rem;background:var(--accent-soft);color:var(--accent);padding:6px 12px;border-radius:999px;font-weight:600;white-space:nowrap}
-nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px;border-bottom:1px solid var(--line);margin-bottom:18px;scrollbar-width:thin}
-nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 13px;border-radius:9px;font:inherit;font-size:.9rem;cursor:pointer;font-weight:500}
-nav.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+html,body{margin:0;background:var(--bg);color:var(--body);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+b,strong{font-weight:500;color:var(--ink)}
+.wrap{max-width:880px;margin:0 auto;padding:40px 24px 96px}
+@media (max-width:640px){.wrap{padding:24px 16px 64px}}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--card);padding:8px 12px;border-radius:8px;z-index:20}
+
+/* header */
+header.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+h1{font-family:var(--serif);font-weight:400;font-size:2.25rem;line-height:1.1;letter-spacing:-.02em;color:var(--ink);margin:0;text-wrap:balance}
+@media (max-width:640px){h1{font-size:1.75rem}}
+.sub{color:var(--muted);font-size:.875rem;margin-top:8px}
+.countdown{font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.theme-t{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;width:36px;height:36px;cursor:pointer;font:inherit;font-size:1rem}
+
+/* tabs: underline style */
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:32px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);padding:12px 10px 10px;font:inherit;font-size:.9375rem;font-weight:500;cursor:pointer;margin-bottom:-1px}
+nav.tabs button.on{color:var(--ink);border-bottom-color:var(--ink)}
+
 section.panel{display:none} section.panel.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:14px}
-h2{font-size:1.2rem;margin:4px 0 12px} h3{font-size:1.02rem;margin:0 0 8px}
-p{margin:.4em 0}
-.muted{color:var(--muted)} .small{font-size:.86rem}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:16px}
+@media (max-width:640px){.card{padding:18px 16px}}
+h2{font-family:var(--serif);font-weight:400;font-size:1.625rem;line-height:1.2;letter-spacing:-.01em;color:var(--ink);margin:0 0 12px;text-wrap:balance}
+h3{font-size:1rem;font-weight:500;color:var(--ink);margin:0 0 8px}
+p{margin:.5em 0}
+.muted{color:var(--muted)} .small{font-size:.875rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 @media (max-width:720px){.grid2{grid-template-columns:1fr}}
-.pill{display:inline-block;font-size:.74rem;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-right:5px;white-space:nowrap}
-.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)}
-.note{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:8px;margin:10px 0}
-.note.blue{border-color:var(--accent);background:var(--accent-soft)}
-.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:9px;font:inherit;font-size:.9rem;cursor:pointer;font-weight:500}
-.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-.btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
-.btn.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
-.btn:disabled{opacity:.5;cursor:default}
+
+/* labels: quiet text with a status dot */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:500;color:var(--muted);margin-right:10px;white-space:nowrap}
+.pill.ok::before,.pill.warn::before,.pill.bad::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.ok{color:var(--ok)} .pill.warn{color:var(--warn)} .pill.bad{color:var(--bad)}
+.note{background:var(--soft);padding:14px 16px;border-radius:8px;margin:14px 0}
+.note.blue{background:var(--soft)}
+
+/* buttons: one filled primary, one outline secondary */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:8px;font:inherit;font-size:.9375rem;font-weight:500;cursor:pointer;touch-action:manipulation;transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .09s var(--ease)}
+.btn:hover:not(:disabled){border-color:var(--ink)}
+.btn:active:not(:disabled){transform:translateY(1px) scale(.985)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover:not(:disabled){filter:brightness(.92);border-color:var(--accent)}
+.btn.ok::before,.btn.bad::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.btn.bad::before{background:var(--bad)}
+.btn.small{min-height:34px;padding:6px 12px;font-size:.875rem}
+.btn:disabled{opacity:.45;cursor:default}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-table{width:100%;border-collapse:collapse;font-size:.92rem}
-td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.q{cursor:pointer}
-.q .qhead{display:flex;gap:10px;align-items:flex-start}
-.q.topq{border-left:4px solid var(--warn)}
-.q .qnum{flex:0 0 auto;font-weight:700;color:var(--accent);min-width:28px}
-.q .qtitle{font-weight:600}
-.q .qpl{color:var(--muted);font-size:.88rem;margin-top:2px}
-.q .body{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+
+table{width:100%;border-collapse:collapse;font-size:.9375rem}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--muted);font-size:.8125rem}
+tr:last-child td{border-bottom:0}
+
+/* question cards */
+.q .qhead{display:flex;gap:14px;align-items:flex-start;cursor:pointer;border-radius:8px}
+.q.topq{border-color:var(--line-strong)}
+.q .qnum{flex:0 0 auto;color:var(--muted);min-width:24px;font-variant-numeric:tabular-nums;padding-top:3px}
+.q .qtitle{font-family:var(--serif);font-size:1.25rem;line-height:1.35;color:var(--ink)}
+.q .qpl{color:var(--muted);font-size:.875rem;margin-top:6px}
+.top-mark{color:var(--accent);font-size:.8125rem;font-weight:500;margin-right:10px}
+.why{color:var(--muted);font-size:.875rem;margin-top:4px}
+.q .body{display:none;margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
 .q.open .body{display:block}
-.answer{background:var(--bg);border-radius:9px;padding:12px 14px;margin:8px 0;white-space:pre-line}
-.tip{font-size:.9rem;color:var(--warn);margin-top:6px}
-.tip b{color:inherit}
-.status{flex:0 0 auto;font-size:.74rem;font-weight:600;padding:2px 8px;border-radius:999px;margin-left:auto;white-space:nowrap}
-.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.filters button{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:5px 11px;border-radius:999px;font:inherit;font-size:.82rem;cursor:pointer}
-.filters button.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
-.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
-.progress>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.answer{color:var(--ink);font-size:1.0625rem;line-height:1.65;max-width:68ch;margin:8px 0;white-space:pre-line}
+.tip{font-size:.9375rem;color:var(--muted);margin-top:12px;max-width:68ch}
+.tip b{color:var(--ink)}
+.status{flex:0 0 auto;margin-left:auto;margin-right:0;padding-top:4px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.filters button{border:1px solid var(--line);background:transparent;color:var(--muted);padding:6px 12px;border-radius:999px;font:inherit;font-size:.875rem;cursor:pointer;touch-action:manipulation;transition:border-color .15s var(--ease),color .15s var(--ease)}
+.filters button:hover{color:var(--ink);border-color:var(--line-strong)}
+.filters button.on{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.progress{height:6px;background:var(--soft);border-radius:99px;overflow:hidden;margin:10px 0}
+.progress>div{height:100%;background:var(--ok);width:0;transition:transform .3s var(--ease)}
+
 /* trainer */
-.trainer-q{font-size:1.25rem;font-weight:600;margin:6px 0}
-.timer{font-variant-numeric:tabular-nums;font-size:2.2rem;font-weight:700;letter-spacing:.02em}
+.trainer-q{font-family:var(--serif);font-size:1.625rem;line-height:1.3;color:var(--ink);margin:12px 0 6px;text-wrap:balance}
+.timer{font-variant-numeric:tabular-nums;font-size:2rem;color:var(--ink);min-width:88px}
 .timer.over{color:var(--bad)}
-textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;padding:10px;resize:vertical}
-.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+textarea,select{width:100%;border:1px solid var(--line-strong);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:.9375rem}
+textarea{min-height:90px;padding:10px 12px;resize:vertical;margin-top:8px}
+select{padding:8px 10px;min-height:40px}
+input[type=range]{accent-color:var(--accent);width:100%}
+input[type=checkbox]{accent-color:var(--accent)}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .check:last-child{border-bottom:0}
-.check input{margin-top:5px;width:17px;height:17px;flex:0 0 auto;accent-color:var(--ok)}
+.check input{margin-top:4px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--ok)}
 .check.done span{color:var(--muted);text-decoration:line-through}
-.star{display:grid;grid-template-columns:90px 1fr;gap:6px 12px;font-size:.93rem}
-.star b{color:var(--accent)}
-.timeline{display:grid;gap:8px}
-.tl{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:start}
-.tl .t{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.star{display:grid;grid-template-columns:96px 1fr;gap:10px 16px;font-size:.9375rem}
+.star b{color:var(--muted);font-weight:500;font-size:.8125rem;padding-top:2px}
+.timeline{display:grid;gap:10px}
+.tl{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:start}
+.tl .t{color:var(--muted);font-variant-numeric:tabular-nums}
 .kw{display:flex;flex-wrap:wrap;gap:6px}
-.kw span{background:var(--accent-soft);color:var(--accent);padding:3px 10px;border-radius:7px;font-size:.85rem;font-weight:500}
-.msg{font-size:1.02rem;padding:10px 0;border-bottom:1px solid var(--line)} .msg:last-child{border:0}
-.foot{margin-top:30px;color:var(--muted);font-size:.8rem;text-align:center}
-.theme-t{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:6px 10px;cursor:pointer;font:inherit;font-size:.85rem}
+.kw span{border:1px solid var(--line);color:var(--body);padding:4px 10px;border-radius:6px;font-size:.875rem}
+.msg{font-size:1rem;padding:12px 0;border-bottom:1px solid var(--line)} .msg:last-child{border:0}
+.foot{margin-top:40px;color:var(--muted);font-size:.8125rem;text-align:center}
+details summary{cursor:pointer;color:var(--accent);font-weight:500}
+label{cursor:pointer}
+
+/* focus & motion */
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button,summary,label{-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Przejdź do treści</a>
 <div class="wrap">
 
 <header class="top">
@@ -104,24 +150,25 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:9
     <div class="sub">Custody Implementations · Etap 1: Peer &amp; Technical Fit · 45 min · VP Lead Analysts (Warszawa &amp; Olsztyn)</div>
   </div>
   <div class="row">
-    <span class="countdown" id="progressPill">0% opanowane</span>
-    <button class="theme-t" id="themeBtn" title="Zmień motyw">◐</button>
+    <span class="countdown" id="progressPill" aria-live="polite">0% opanowane</span>
+    <button class="theme-t" id="themeBtn" title="Zmień motyw" aria-label="Zmień motyw jasny lub ciemny">◐</button>
   </div>
 </header>
 
-<nav class="tabs" id="tabs">
+<nav class="tabs" id="tabs" role="tablist" aria-label="Sekcje">
   <button data-t="start" class="on">Start</button>
   <button data-t="job">Stanowisko</button>
-  <button data-t="trainer">🎯 Trening</button>
-  <button data-t="listen">🎧 Słuchaj</button>
+  <button data-t="trainer">Trening</button>
+  <button data-t="listen">Słuchaj</button>
   <button data-t="questions">Pytania i odpowiedzi</button>
-  <button data-t="star">STAR stories (EN)</button>
+  <button data-t="star">STAR stories</button>
   <button data-t="ask">Moje pytania</button>
   <button data-t="tech">Techniczne</button>
   <button data-t="checklist">Checklista</button>
   <button data-t="cheat">Ściąga</button>
 </nav>
 
+<main id="main">
 <!-- START -->
 <section class="panel on" id="p-start">
   <div class="card">
@@ -129,13 +176,13 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:9
     <p>To rozmowa z <b>przyszłymi kolegami z zespołu</b> (Peers / Senior SMEs, oboje VP), nie z HR-em. Sprawdzą trzy rzeczy: <b>praktyczną wiedzę</b> (Custody, Fund Services, BA/PM), <b>samodzielność</b> i <b>chemię zespołową</b>.</p>
     <div class="grid2" style="margin-top:12px">
       <div>
-        <h3>✅ Graj tym</h3>
+        <h3>Graj tym</h3>
         <p><b>Znasz „downstream impact”.</b> W Trustee pracujesz na danych z Multifonds, wyciągach Custody i mapowaniach Xceptor. Wiesz, co się dzieje, gdy klient lub rachunek zostanie źle skonfigurowany: błędne komunikaty SWIFT, rozjazdy w rekoncyliacjach, opóźnione rozliczenia.</p>
         <p><b>Wdrożenia end-to-end i SDLC:</b> BRD → milestones → UAT → go-live → przekazanie do BAU.</p>
         <p><b>Ton peer-to-peer</b> i znajomość Citi od środka (governance, kontrole, narzędzia).</p>
       </div>
       <div>
-        <h3>⚠️ Uważaj na to</h3>
+        <h3>Uważaj na to</h3>
         <p><b>Nie udawaj eksperta od KYC/AML ani od samego onboardingu.</b> Przyznaj lukę spokojnie i pokaż, jak ją zamkniesz.</p>
         <p><b>Używaj precyzyjnych czasowników:</b> „I led the BA workstream”, „I coordinated with Technology”, „I contributed to…”.</p>
         <p><b>Nie wymyślaj metryk.</b> Liczby tylko z CV: 90%, 85%, 70%, ~3 h/dzień.</p>
@@ -221,7 +268,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:9
       <tr><td>Ability to work under pressure and manage tight deadlines</td><td><span class="pill ok">Mocne</span></td><td>Cut-offy w Treasury i NAV</td></tr>
       <tr><td>Ability to learn / understand some technical implications of system design</td><td><span class="pill ok">Mocne</span></td><td>SQL, mapowania Xceptor, reguły w CRIMS, Appian</td></tr>
     </table>
-    <div class="note small" style="border-color:var(--accent);background:var(--accent-soft)">Dwa wymagania omówione szczegółowo niżej: <b>Knowledge of the SDLC</b> oraz <b>Agile Methodologies and Tools</b>.</div>
+    <div class="note small">Dwa wymagania omówione szczegółowo niżej: <b>Knowledge of the SDLC</b> oraz <b>Agile Methodologies and Tools</b>.</div>
     <div class="note small">Oferta nie wspomina wprost o KYC/AML. Mówi o wymaganiach, artefaktach projektowych, UAT i wsparciu wdrożenia. To dokładnie Twój profil BA, więc buduj odpowiedzi wokół tych słów.</div>
   </div>
 
@@ -291,10 +338,10 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:9
 <section class="panel" id="p-trainer">
   <div class="card">
     <h2>Tryb treningu</h2>
-    <p class="muted small">Losuje pytanie. Odpowiedz <b>na głos</b> przed odsłonięciem wzoru (cel: 60–90 s). Potem oceń się. Pytania oznaczone „Do powtórki” wracają częściej. Domyślnie losuje z <b>⭐ Top 7</b> (najbardziej prawdopodobne). Kliknij „Wszystkie”, żeby ćwiczyć wszystkie 21.</p>
+    <p class="muted small">Losuje pytanie. Odpowiedz <b>na głos</b> przed odsłonięciem wzoru (cel: 60–90 s). Potem oceń się. Pytania oznaczone „Do powtórki” wracają częściej. Domyślnie losuje z <b>Top 7</b> (najbardziej prawdopodobne). Kliknij „Wszystkie”, żeby ćwiczyć wszystkie 21.</p>
     <div class="filters" id="trainerFilters"></div>
     <div class="row" style="justify-content:space-between;margin:6px 0 4px">
-      <span class="pill" id="trCat">—</span>
+      <span class="small muted" id="trCat">—</span>
       <span class="small muted" id="trCount"></span>
     </div>
     <div class="trainer-q" id="trQ">Kliknij „Losuj pytanie”, żeby zacząć.</div>
@@ -302,7 +349,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:9
     <div class="row" style="margin:14px 0">
       <div class="timer" id="trTimer">0:00</div>
       <button class="btn primary" id="trNext">Losuj pytanie</button>
-      <button class="btn" id="trStart" disabled>▶ Start timera</button>
+      <button class="btn" id="trStart" disabled>Start timera</button>
       <button class="btn" id="trReveal" disabled>Pokaż wzór</button>
     </div>
     <textarea id="trNotes" placeholder="(Opcjonalnie) Twoje notatki / słowa-klucze do tej odpowiedzi. Zapisują się w tej przeglądarce."></textarea>
@@ -311,7 +358,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:9
       <span class="small muted">Jak poszło?</span>
       <button class="btn bad" data-r="again">Do powtórki</button>
       <button class="btn" data-r="ok">Prawie</button>
-      <button class="btn ok" data-r="known">Umiem ✓</button>
+      <button class="btn ok" data-r="known">Umiem</button>
     </div>
   </div>
   <div class="card">
@@ -325,14 +372,14 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:9
 <!-- LISTEN -->
 <section class="panel" id="p-listen">
   <div class="card">
-    <h2>🎧 Lektor: słuchaj pytań i odpowiedzi</h2>
+    <h2>Lektor: słuchaj pytań i odpowiedzi</h2>
     <p class="muted small">Przeglądarka czyta na głos pytanie, robi przerwę na Twoją odpowiedź (powiedz ją na głos lub w myślach), a potem czyta wzorcową odpowiedź. Możesz przełączyć się na inną kartę i słuchać w tle. <b>Na telefonie</b> czytanie zwykle zatrzymuje się po zablokowaniu ekranu, więc zostaw ekran włączony.</p>
     <div class="small muted" style="margin:8px 0 4px">Co czytać:</div>
     <div class="filters" id="lsSource"></div>
     <div class="small muted" style="margin:4px 0">Tryb:</div>
     <div class="filters" id="lsMode"></div>
     <div class="grid2 small" style="margin-top:6px">
-      <label>Głos (angielski):<br><select id="lsVoice" style="width:100%;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></select></label>
+      <label>Głos (angielski):<br><select id="lsVoice" name="voice" style="margin-top:6px"></select></label>
       <div>
         <label>Tempo: <b id="lsRateV">1.0×</b><br><input type="range" id="lsRate" min="0.7" max="1.3" step="0.05" value="1" style="width:100%"></label>
         <label>Przerwa na Twoją odpowiedź: <b id="lsPauseV">10 s</b><br><input type="range" id="lsPause" min="0" max="60" step="5" value="10" style="width:100%"></label>
@@ -344,13 +391,13 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:9
       <label><input type="checkbox" id="lsTips"> Czytaj też wskazówki (PL)</label>
     </div>
     <div class="row" style="margin:14px 0">
-      <button class="btn" id="lsPrev" title="Poprzednie">⏮</button>
-      <button class="btn primary" id="lsPlay">▶ Odtwarzaj</button>
-      <button class="btn" id="lsNext" title="Następne">⏭</button>
-      <button class="btn" id="lsStop">⏹ Stop</button>
+      <button class="btn" id="lsPrev" aria-label="Poprzednie pytanie">Wstecz</button>
+      <button class="btn primary" id="lsPlay">Odtwarzaj</button>
+      <button class="btn" id="lsNext" aria-label="Następne pytanie">Dalej</button>
+      <button class="btn" id="lsStop">Stop</button>
       <span class="small muted" id="lsPos"></span>
     </div>
-    <div class="pill" id="lsPhase">—</div>
+    <div class="small muted" id="lsPhase" aria-live="polite">—</div>
     <div class="trainer-q" id="lsQ" style="margin-top:8px">Kliknij „Odtwarzaj”.</div>
     <div class="answer" id="lsA" style="display:none"></div>
     <div class="note small" id="lsNoTTS" style="display:none">Ta przeglądarka nie obsługuje syntezy mowy. Użyj Chrome, Edge albo Safari.</div>
@@ -361,7 +408,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:9
 <section class="panel" id="p-questions">
   <div class="card">
     <h2>Pytania i sugerowane odpowiedzi</h2>
-    <p class="muted small">Kliknij pytanie, żeby rozwinąć odpowiedź. Ucz się <b>faktów i struktury</b>, nie słowo w słowo. Pytania z ⭐ to <b>Top 7</b>, czyli najbardziej prawdopodobne na tej rozmowie. Zacznij od nich.</p>
+    <p class="muted small">Kliknij pytanie, żeby rozwinąć odpowiedź. Ucz się <b>faktów i struktury</b>, nie słowo w słowo. Pytania oznaczone „Top 7” to <b>najbardziej prawdopodobne</b>, czyli najbardziej prawdopodobne na tej rozmowie. Zacznij od nich.</p>
     <div class="note small" id="topInfo" style="display:none"><b>Top 7 w kolejności przygotowania.</b> To rozmowa z peers z Custody Implementations, więc najpewniej padną: przedstawienie się, przełożenie Twojego doświadczenia na ich pracę, praktyka onboardingu, prowadzenie wdrożenia end-to-end, priorytety, usprawnienia i pytanie o lukę domenową. Jeśli masz mało czasu, opanuj najpierw te 7 pytań, potem historie STAR.</div>
     <div class="filters" id="qFilters"></div>
     <div class="row" style="margin-bottom:10px">
@@ -469,6 +516,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:9
   </div>
 </section>
 
+</main>
 <div class="foot">Prywatna strona do nauki. Odpowiedzi to baza do adaptacji, uzupełnij je własnymi, prawdziwymi szczegółami. Postęp i notatki zapisują się tylko w tej przeglądarce.</div>
 </div>
 
@@ -678,7 +726,7 @@ let checks = LS.get('checks', {});
 // ---------- tabs ----------
 const tabs = document.getElementById('tabs');
 function showTab(t){
-  tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.t===t));
+  tabs.querySelectorAll('button').forEach(b=>{ b.classList.toggle('on', b.dataset.t===t); b.setAttribute('role','tab'); b.setAttribute('aria-selected', b.dataset.t===t); });
   document.querySelectorAll('section.panel').forEach(p=>p.classList.toggle('on', p.id==='p-'+t));
   LS.set('tab', t); window.scrollTo({top:0});
 }
@@ -713,7 +761,7 @@ const TOP_ORDER = ['q1','q2','q4','q7','q12','q14','q3'];
 Q.forEach(q=>{ q.top = TOP[q.id] || null; });
 
 function renderFilters(el, current, onPick, extra){
-  const opts = [['all','Wszystkie'], ['top','⭐ Top 7: najbardziej prawdopodobne'], ...Object.entries(CATS), ...(extra||[])];
+  const opts = [['all','Wszystkie'], ['top','Top 7'], ...Object.entries(CATS), ...(extra||[])];
   el.innerHTML = opts.map(([k,v])=>`<button data-k="${k}" class="${k===current?'on':''}">${v}</button>`).join('');
   el.onclick = e=>{ if(e.target.dataset.k){ onPick(e.target.dataset.k); } };
 }
@@ -724,8 +772,8 @@ function renderQuestions(){
   const topInfo = document.getElementById('topInfo'); if(topInfo) topInfo.style.display = qFilter==='top' ? 'block' : 'none';
   document.getElementById('qList').innerHTML = list.map(q=>`
     <div class="card q${q.top?' topq':''}" data-id="${q.id}">
-      <div class="qhead"><div class="qnum">${Q.indexOf(q)+1}.</div>
-        <div style="flex:1"><div class="qtitle">${q.top?'⭐ ':''}${esc(q.en)}</div><div class="qpl">${esc(q.pl)} · <span class="pill">${CATS[q.cat]}</span>${q.top?' <span class="pill warn">Top 7</span>':''}</div>${q.top?`<div class="small" style="color:var(--warn);margin-top:4px">Dlaczego prawdopodobne: ${esc(q.top)}</div>`:''}</div>
+      <div class="qhead" role="button" tabindex="0" aria-expanded="false"><div class="qnum">${Q.indexOf(q)+1}.</div>
+        <div style="flex:1"><div class="qtitle">${esc(q.en)}</div><div class="qpl">${q.top?'<span class="top-mark">Top 7</span>':''}${esc(q.pl)} · ${CATS[q.cat]}</div>${q.top?`<div class="why">Dlaczego prawdopodobne: ${esc(q.top)}</div>`:''}</div>
         ${statusHtml(q.id)}
       </div>
       <div class="body">
@@ -734,18 +782,20 @@ function renderQuestions(){
         <div class="row" style="margin-top:10px">
           <button class="btn bad small" data-r="again">Do powtórki</button>
           <button class="btn small" data-r="ok">Prawie</button>
-          <button class="btn ok small" data-r="known">Umiem ✓</button>
+          <button class="btn ok small" data-r="known">Umiem</button>
         </div>
       </div>
-    </div>`).join('') || '<div class="card muted">Brak pytań w tym filtrze. 🎉</div>';
+    </div>`).join('') || '<div class="card muted">Brak pytań w tym filtrze.</div>';
 }
 document.getElementById('qList').addEventListener('click', e=>{
   const card = e.target.closest('.q'); if(!card) return;
   if(e.target.dataset.r){ rating[card.dataset.id]=e.target.dataset.r; LS.set('rating',rating); updateProgress();
     const open = card.classList.contains('open'); renderQuestions();
     if(open){ const c=document.querySelector(`.q[data-id="${card.dataset.id}"]`); c && c.classList.add('open'); } return; }
-  card.classList.toggle('open');
+  if(!e.target.closest('.qhead')) return;
+  card.classList.toggle('open'); card.querySelector('.qhead').setAttribute('aria-expanded', card.classList.contains('open'));
 });
+document.addEventListener('keydown', e=>{ if((e.key==='Enter'||e.key===' ') && e.target.classList && e.target.classList.contains('qhead')){ e.preventDefault(); e.target.click(); } });
 document.getElementById('expandAll').onclick = ()=>document.querySelectorAll('#qList .q').forEach(c=>c.classList.add('open'));
 document.getElementById('collapseAll').onclick = ()=>document.querySelectorAll('#qList .q').forEach(c=>c.classList.remove('open'));
 
@@ -755,7 +805,7 @@ const trQ = document.getElementById('trQ'), trTimer = document.getElementById('t
 function renderTrFilters(){ renderFilters(document.getElementById('trainerFilters'), trFilter, k=>{trFilter=k;renderTrFilters();}, [['notknown','Jeszcze nie umiem']]); }
 function pool(){ return Q.filter(q=> trFilter==='all' || q.cat===trFilter || (trFilter==='top' && q.top) || (trFilter==='notknown' && rating[q.id]!=='known')); }
 function pick(){
-  const p = pool(); if(!p.length){ trQ.textContent='Wszystko w tym filtrze opanowane! 🎉'; return null; }
+  const p = pool(); if(!p.length){ trQ.textContent='Wszystko w tym filtrze opanowane.'; return null; }
   const w = p.map(q=> ({again:5, ok:3, known:1}[rating[q.id]] || 4) * (q.id===lastId && p.length>1 ? 0 : 1));
   let r = Math.random()*w.reduce((a,b)=>a+b,0);
   for(let i=0;i<p.length;i++){ r-=w[i]; if(r<=0) return p[i]; } return p[p.length-1];
@@ -766,21 +816,21 @@ document.getElementById('trNext').onclick = ()=>{
   stopTimer(); secs=0; trTimer.textContent='0:00'; trTimer.classList.remove('over');
   cur = pick(); if(!cur) return; lastId = cur.id;
   trQ.textContent = cur.en; document.getElementById('trQpl').textContent = cur.pl;
-  document.getElementById('trCat').textContent = (cur.top ? '⭐ Top 7 · ' : '') + CATS[cur.cat];
+  document.getElementById('trCat').textContent = (cur.top ? 'Top 7 · ' : '') + CATS[cur.cat];
   document.getElementById('trAnswer').style.display='none';
   document.getElementById('trRate').style.display='none';
   document.getElementById('trNotes').value = notes[cur.id]||'';
-  document.getElementById('trStart').disabled=false; document.getElementById('trStart').textContent='▶ Start timera';
+  document.getElementById('trStart').disabled=false; document.getElementById('trStart').textContent='Start timera';
   document.getElementById('trReveal').disabled=false;
   document.getElementById('trCount').textContent = `Pula: ${pool().length} pytań`;
 };
 document.getElementById('trStart').onclick = e=>{
-  if(timer){ stopTimer(); e.target.textContent='▶ Wznów'; return; }
-  e.target.textContent='⏸ Pauza';
+  if(timer){ stopTimer(); e.target.textContent='Wznów'; return; }
+  e.target.textContent='Pauza';
   timer = setInterval(()=>{ secs++; trTimer.textContent=fmt(secs); trTimer.classList.toggle('over', secs>90); },1000);
 };
 document.getElementById('trReveal').onclick = ()=>{
-  if(!cur) return; stopTimer(); document.getElementById('trStart').textContent='▶ Start timera';
+  if(!cur) return; stopTimer(); document.getElementById('trStart').textContent='Start timera';
   const a = document.getElementById('trAnswer');
   a.innerHTML = `<div class="answer">${md(cur.a)}</div>${cur.tip?`<div class="tip"><b>Wskazówka:</b> ${esc(cur.tip)}</div>`:''}`;
   a.style.display='block'; document.getElementById('trRate').style.display='flex';
@@ -805,7 +855,7 @@ function updateProgress(){
 document.getElementById('starList').innerHTML = STAR.map(s=>`
   <div class="card"><h3>${esc(s.title)}</h3><div class="small muted" style="margin-bottom:8px">Use for: ${esc(s.use)}</div>
   <div class="star"><b>Situation</b><div>${esc(s.S)}</div><b>Task</b><div>${esc(s.T)}</div><b>Action</b><div>${esc(s.A)}</div><b>Result</b><div>${esc(s.R)}</div><b>Challenge</b><div>${esc(s.C)}</div></div>
-  <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600;color:var(--accent)">Ready-to-say answer (≈60–90 s)</summary><div class="answer">${esc(s.ans)}</div></details>
+  <details style="margin-top:10px"><summary>Ready-to-say answer (≈60–90 s)</summary><div class="answer">${esc(s.ans)}</div></details>
   <textarea data-star="${s.id}" style="margin-top:10px;min-height:70px" placeholder="My own details: a specific decision, defect found in UAT, outcome…">${esc(notes[s.id]||'')}</textarea></div>`).join('');
 document.getElementById('starList').addEventListener('input', e=>{ const id=e.target.dataset.star; if(id){ notes[id]=e.target.value; LS.set('notes',notes);} });
 
@@ -823,9 +873,9 @@ document.getElementById('askList').addEventListener('change', e=>{ const i=e.tar
 
 // ---------- TECH ----------
 document.getElementById('techList').innerHTML = TECH.map((t,i)=>`
-  <div class="card q"><div class="qhead"><div class="qnum">T${i+1}</div><div class="qtitle" style="flex:1">${esc(t.q)}</div></div>
+  <div class="card q"><div class="qhead" role="button" tabindex="0" aria-expanded="false"><div class="qnum">T${i+1}</div><div class="qtitle" style="flex:1">${esc(t.q)}</div></div>
   <div class="body"><div class="answer">${esc(t.a)}</div>${t.tip?`<div class="tip"><b>Wskazówka:</b> ${esc(t.tip)}</div>`:''}</div></div>`).join('');
-document.getElementById('techList').addEventListener('click', e=>{ const c=e.target.closest('.q'); c && c.classList.toggle('open'); });
+document.getElementById('techList').addEventListener('click', e=>{ const h=e.target.closest('.qhead'); if(!h) return; const c=h.closest('.q'); c.classList.toggle('open'); h.setAttribute('aria-expanded', c.classList.contains('open')); });
 
 // ---------- CHECKLIST ----------
 function renderChecks(){
@@ -838,7 +888,7 @@ const TTS = window.speechSynthesis;
 const lsEl = id=>document.getElementById('ls'+id);
 const lsCfg = Object.assign({src:'top', mode:'qa', rate:1, pause:10, voice:'', loop:true, shuffle:false, tips:false}, LS.get('ls', {}));
 let lsItems = [], lsIdx = 0, lsGen = 0, lsPlaying = false, lsVoices = [], actx = null, lsSrcNode = null;
-const LS_SRC = [['top','⭐ Top 7'], ['all','Wszystkie 21 pytań'], ['star','STAR stories (gotowe odpowiedzi)']];
+const LS_SRC = [['top','Top 7'], ['all','Wszystkie 21 pytań'], ['star','STAR stories (gotowe odpowiedzi)']];
 const LS_MODE = [['qa','Pytanie → przerwa → odpowiedź'], ['q','Same pytania (sprawdź się)'], ['a','Jak audiobook (bez przerwy)']];
 function lsSave(){ LS.set('ls', lsCfg); }
 function lsShuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
@@ -903,7 +953,7 @@ function lsShow(it, showA){
   lsEl('Q').textContent = it.q; lsEl('A').innerHTML = md(it.a); lsEl('A').style.display = showA ? 'block' : 'none';
   lsEl('Pos').textContent = `${lsIdx+1} / ${lsItems.length}`;
 }
-function lsUI(){ lsEl('Play').textContent = lsPlaying ? '⏸ Pauza' : (lsIdx>0 ? '▶ Wznów' : '▶ Odtwarzaj'); }
+function lsUI(){ lsEl('Play').textContent = lsPlaying ? 'Pauza' : (lsIdx>0 ? 'Wznów' : 'Odtwarzaj'); }
 function lsHalt(){ lsGen++; lsPlaying = false; if(TTS) TTS.cancel(); if(lsSrcNode){ try{ lsSrcNode.stop(); }catch(e){} } lsUI(); }
 async function lsRun(){
   lsHalt(); const gen = ++lsGen; lsPlaying = true; lsUI();
@@ -913,15 +963,15 @@ async function lsRun(){
       lsIdx = 0; if(lsCfg.shuffle) lsBuild();
     }
     const it = lsItems[lsIdx]; lsShow(it, lsCfg.mode==='a');
-    lsPhase('🔊 Pytanie'); await lsSayAll(it.qs, 'en', gen); if(gen!==lsGen) return;
+    lsPhase('Czyta pytanie…'); await lsSayAll(it.qs, 'en', gen); if(gen!==lsGen) return;
     if(lsCfg.mode!=='a'){
-      for(let s = lsCfg.pause; s > 0; s--){ lsPhase(`🗣️ Twoja kolej… ${s} s`); await lsWait(1, gen); if(gen!==lsGen) return; }
+      for(let s = lsCfg.pause; s > 0; s--){ lsPhase(`Twoja kolej: ${s} s`); await lsWait(1, gen); if(gen!==lsGen) return; }
       if(lsCfg.pause > 0) lsBeep();
     }
     if(lsCfg.mode!=='q'){
-      lsEl('A').style.display = 'block'; lsPhase('🔊 Odpowiedź');
+      lsEl('A').style.display = 'block'; lsPhase('Czyta odpowiedź…');
       await lsWait(0.4, gen); await lsSayAll(it.a, 'en', gen); if(gen!==lsGen) return;
-      if(it.tip && lsCfg.tips){ lsPhase('🔊 Wskazówka'); await lsSayAll('Wskazówka. '+it.tip, 'pl', gen); if(gen!==lsGen) return; }
+      if(it.tip && lsCfg.tips){ lsPhase('Czyta wskazówkę…'); await lsSayAll('Wskazówka. '+it.tip, 'pl', gen); if(gen!==lsGen) return; }
     }
     await lsWait(1.5, gen); if(gen!==lsGen) return;
     lsIdx++;
@@ -948,7 +998,7 @@ function lsReset(){ const was = lsPlaying; lsHalt(); lsBuild(); lsIdx = 0; lsRen
   lsEl('Shuffle').onchange = e=>{ lsCfg.shuffle = e.target.checked; lsSave(); lsReset(); };
   lsEl('Tips').onchange = e=>{ lsCfg.tips = e.target.checked; lsSave(); };
   lsEl('Play').onclick = ()=>{
-    if(lsPlaying){ lsHalt(); lsPhase('⏸ Pauza'); return; }
+    if(lsPlaying){ lsHalt(); lsPhase('Pauza'); return; }
     try{ actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); }catch(e){}
     lsRun();
   };
