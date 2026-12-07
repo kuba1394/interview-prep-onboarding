@@ -113,7 +113,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:9
   <button data-t="job">Stanowisko</button>
   <button data-t="trainer">🎯 Trening</button>
   <button data-t="questions">Pytania i odpowiedzi</button>
-  <button data-t="star">Historie STAR</button>
+  <button data-t="star">STAR stories (EN)</button>
   <button data-t="ask">Moje pytania</button>
   <button data-t="tech">Techniczne</button>
   <button data-t="checklist">Checklista</button>
@@ -337,8 +337,17 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:9
 <!-- STAR -->
 <section class="panel" id="p-star">
   <div class="card">
-    <h2>Historie STAR: przygotuj 4–5</h2>
-    <p class="muted small">Situation → Task → Action → Result. Zapamiętaj fakty. Pod każdą historią dopisz własne szczegóły (zapisują się lokalnie w przeglądarce). Bez nazw klientów i danych poufnych.</p>
+    <h2>STAR stories</h2>
+    <p class="muted small">Situation → Task → Action → Result (+ the key Challenge). Each story has a ready-to-say answer. Remember the facts, not the words. No client names or confidential data.</p>
+    <table class="small" style="margin-top:10px">
+      <tr><th>If they ask…</th><th>Use</th></tr>
+      <tr><td><i>“Tell me about a challenging project / a difficult situation.”</i></td><td><b>IRM migration (MIG21 → CRIMS)</b> or <b>Form 8A</b></td></tr>
+      <tr><td><i>“What is your biggest success / achievement?”</i></td><td><b>Automation (Citi Gold Award, −90%)</b> or <b>Form 8A</b></td></tr>
+      <tr><td><i>“A project you led end-to-end.”</i></td><td><b>Form 8A</b> or <b>TA / TA Payments</b></td></tr>
+      <tr><td><i>“How does your experience relate to custody onboarding?”</i></td><td><b>Xceptor mappings</b></td></tr>
+      <tr><td><i>“Tell me about a process improvement.”</i></td><td><b>Automation</b></td></tr>
+    </table>
+    <div class="note small">Answers use only facts from your CV and the prep guides. Before the interview add one real detail to each (e.g. a specific defect you found in UAT or a type of CRIMS rule you can safely mention), in the box under the story.</div>
   </div>
   <div id="starList"></div>
 </section>
@@ -539,31 +548,53 @@ const TECH = [
 ];
 
 const STAR = [
- {id:'s1',title:'Form 8A: nowy proces regulacyjny APAC',use:'Wdrożenie E2E · projekt, z którego jesteś dumny · ryzyko',
-  S:'Nowe ograniczenie regulacyjne w Hongkongu wymagało procesu, którego wcześniej nie było.',
-  T:'Przeanalizować potrzeby biznesowe i przełożyć je na wymagania dla rozwiązania.',
-  A:'Analiza wymagań, BRD, współpraca z Technology, projekt i wykonanie scenariuszy UAT, walidacja oczekiwań zespołu i kontrolera finansowego. Dane: Multifonds oraz wyciągi external custody i fund accounting.',
-  R:'Wdrożony nowy proces, przetestowany względem uzgodnionych wymagań, z sign-offem.'},
- {id:'s2',title:'TA / TA Payments: wdrożenie modułów',use:'BRD → UAT → sign-off · praca na danych custody',
-  S:'Inicjatywy dotyczące Transfer Agency i płatności TA.',
-  T:'Przełożyć potrzeby operacyjne na wymagania i zweryfikować wdrożenie.',
-  A:'BRD, scenariusze testowe i UAT hands-on. Praca na danych z Multifonds i wyciągach external custody / fund accounting.',
-  R:'Moduły wdrożone, testy zakończone. Dopisz, jaki problem biznesowy rozwiązano.'},
- {id:'s3',title:'IRM: migracja MIG21 → CRIMS',use:'Migracja systemu · kontrole · compliance',
-  S:'Migracja procesu IRM do CRIMS.',
-  T:'Przeprowadzić migrację i zapewnić monitoring zgodności portfeli funduszy z regulacjami.',
-  A:'Odpowiedzialność za migrację end-to-end, projektowanie i wdrażanie reguł monitorujących w CRIMS.',
-  R:'Proces przeniesiony do CRIMS, reguły monitorujące działają. Przygotuj przykład typu reguły, który możesz bezpiecznie ujawnić.'},
- {id:'s4',title:'Xceptor: mapowania external → internal',use:'Connectivity · data integrity · „downstream impact”',
-  S:'Dane z zewnętrznych dostawców (custody, fund accounting) musiały trafiać do systemów wewnętrznych bez rozjazdów.',
-  T:'Zaprojektować i utrzymywać mapowania plików w Xceptor.',
-  A:'Projekt mapowań, reguły transformacji, kontrola integralności i zgodności z rekoncyliacjami.',
-  R:'Spójne dane i dokładność rekoncyliacji. Dopisz przykład błędu w formacie pliku, który wyłapałeś.'},
- {id:'s5',title:'Automatyzacja: SQL / Alteryx i nagrody Citi',use:'Usprawnienie procesów · „desire to improve processes”',
-  S:'Procesy manualne, czasochłonne i ryzykowne (Treasury GS, klient Citi, rekoncyliacje).',
-  T:'Ograniczyć pracę manualną i ryzyko.',
-  A:'Automatyzacje w Alteryx i SQL, narzędzie do Stock Reconciliation, baza know-how dla Trustee.',
-  R:'~3 h/dzień oszczędności (GS), −90% czasu procesu (Citi Gold Award), −70% czasu rekoncyliacji, −85% zapytań.'}
+ {id:'s1',title:'Form 8A: new APAC regulatory process',use:'Challenge / difficulty · success you are proud of · end-to-end delivery · risk',
+  S:'A new Hong Kong regulatory restriction required a process that did not exist before — there was no existing procedure, template or system logic to build on.',
+  T:'I was responsible for the business analysis and delivery: understanding the requirement, translating it into a workable process and system solution, and validating it before go-live.',
+  A:'I gathered and assessed requirements with Operations and the financial control stakeholders, analysed the impact on the operating model and the data involved (internal Multifonds data plus external custody and fund accounting statements), and documented everything in a BRD. I worked closely with Technology to shape the solution, then designed and executed the UAT scenarios myself, managed defects to resolution and drove it to sign-off.',
+  R:'The new process was implemented and fully tested against the agreed requirements, with stakeholder sign-off — the business was compliant with the new restriction.',
+  C:'Building something from scratch under a regulatory constraint: no precedent to copy, several data sources that had to be reconciled, and stakeholders with different expectations (operations vs financial control).',
+  ans:`A good example of both a challenge and a success is the APAC Form 8A initiative. A new Hong Kong regulatory restriction meant we needed a process that simply didn't exist before — there was no procedure or system logic to build on.
+
+I independently led the business analysis end-to-end. The difficult part was that it combined a regulatory constraint, internal Multifonds data and statements from external custody and fund accounting providers, and stakeholders with different priorities — Operations wanted something practical, financial control needed it to be robust. I clarified requirements early with both, documented them in a BRD and worked closely with Technology on the solution.
+
+Before go-live I designed and executed the UAT scenarios myself, managed the defects to resolution and took it through to sign-off. The result was a new, fully tested process that met the regulatory requirement. What I took from it is how much early clarification of requirements and data saves you later — which is exactly what matters in client onboarding.`},
+ {id:'s2',title:'TA / TA Payments: module implementations',use:'BRD → UAT → sign-off · working with custody data · delivery ownership',
+  S:'Transfer Agency and TA Payments initiatives in the Trustee area needed to be implemented, with operational requirements that had to be reflected correctly in the system.',
+  T:'I owned the delivery end-to-end: translating operational needs into requirements and verifying the implementation.',
+  A:'I authored the BRDs, designed the test scenarios and executed UAT hands-on, working with Multifonds data and external custody and fund accounting statements to validate the outcomes, through to sign-off.',
+  R:'Both modules were implemented and signed off after completed testing.',
+  C:'Making sure payment-related requirements were precise and testable, because errors in payments flow straight through to clients and downstream teams.',
+  ans:`On the Transfer Agency and TA Payments projects I owned the delivery from BRD to sign-off. The main challenge was precision: anything payment-related flows straight through to investors and downstream teams, so the requirements had to be unambiguous and testable.
+
+I wrote the BRDs with Operations, designed the UAT scenarios — including negative cases and exceptions — and executed the testing myself, validating results against Multifonds data and the external custody and fund accounting statements. Both modules went live after full testing and sign-off.`},
+ {id:'s3',title:'IRM migration: MIG21 → CRIMS',use:'Challenge / difficulty · system migration · controls & compliance',
+  S:'The IRM process — compliance monitoring of investment funds against regulatory restrictions — had to be migrated from MIG21 to CRIMS.',
+  T:'I took full ownership of the migration end-to-end and of making sure investment funds continued to be monitored for compliance with financial regulations.',
+  A:'I analysed the existing process and rules, designed and implemented the monitoring rules in CRIMS, and coordinated the migration with the relevant stakeholders, validating that the rules behaved as expected.',
+  R:'The process was migrated to CRIMS with the monitoring rules in place and working.',
+  C:'A migration is a control risk: monitoring had to stay complete and accurate throughout, with no gap in compliance coverage, while moving to a new system with different logic.',
+  ans:`A difficult one was the migration of the IRM process — the compliance monitoring of our investment funds — from MIG21 to CRIMS, which I owned end-to-end. The challenge with any migration of a control process is that you cannot afford a gap — funds still have to be monitored for regulatory compliance every day while you move to a new system with different logic.
+
+I started by analysing the existing process and rules in detail, then designed and implemented the monitoring rules in CRIMS and validated that they behaved as expected before relying on them. The process was successfully moved to CRIMS with the monitoring rules in place. It taught me to treat migrations as a controls exercise first and a technology exercise second — a mindset I'd bring to onboarding implementations.`},
+ {id:'s4',title:'Xceptor: external-to-internal file mappings',use:'Connectivity · data integrity · "downstream impact"',
+  S:'Data from external providers — custody and fund accounting statements — had to flow into internal systems without breaks.',
+  T:'I was responsible for designing and maintaining the external-to-internal file mappings in Xceptor.',
+  A:'I designed the mappings and transformation rules and made sure the output was consistent and reconciled with our internal data.',
+  R:'Consistent, accurate data and reliable reconciliations for the downstream workflows.',
+  C:'Every external provider has its own formats; small mapping errors become reconciliation breaks downstream.',
+  ans:`In my current role I designed and maintain the mappings that bring external custody and fund accounting files into our internal systems through Xceptor. The challenge is that every provider has its own format, and a small mapping mistake turns into a reconciliation break downstream.
+
+I defined the mappings and transformation rules and made sure the output reconciled with our internal data. That experience is directly relevant to Custody Implementations: I know from the receiving end how important it is that a client's file feeds and message formats are set up correctly from day one.`},
+ {id:'s5',title:'Automation & process improvement: SQL / Alteryx, Citi awards',use:'Success / achievement · "desire to improve processes"',
+  S:'Several processes I worked on were manual, time-consuming and carried operational risk — a client-facing process at Citi, daily stock reconciliation, and treasury processing at Goldman Sachs.',
+  T:'Reduce manual effort and operational risk.',
+  A:'I built automations using Alteryx and SQL, introduced a stock reconciliation tool, and built know-how with the Trustee department to reduce repeat queries.',
+  R:'90% less manual processing time on the client process (Citi Gold Award), 70% less time on daily stock reconciliation, 85% fewer queries from Trustee (Gratitude Sapphire & Platinum), and about 3 hours a day saved in Treasury at Goldman Sachs.',
+  C:'Getting buy-in to change established manual routines, and making sure the automated version was at least as controlled as the manual one.',
+  ans:`The success I'm most proud of is automating a client-facing process at Citi, which reduced manual processing time by 90% and lowered the risk around handling sensitive data — it earned me the Citi Gold Award. It's part of a pattern: earlier I introduced a stock reconciliation tool that cut daily reconciliation time by 70%, at Goldman Sachs my Alteryx and SQL automations saved around three hours a day, and building know-how with the Trustee department reduced their queries by 85%.
+
+The key in each case was not just the tool, but making sure the automated version was at least as well controlled as the manual one. I'd bring the same mindset to onboarding — standardising checklists and reducing manual hand-offs.`}
 ];
 
 const ASK = [
@@ -715,9 +746,10 @@ function updateProgress(){
 
 // ---------- STAR ----------
 document.getElementById('starList').innerHTML = STAR.map(s=>`
-  <div class="card"><h3>${esc(s.title)}</h3><div class="small muted" style="margin-bottom:8px">Użyj do: ${esc(s.use)}</div>
-  <div class="star"><b>Situation</b><div>${esc(s.S)}</div><b>Task</b><div>${esc(s.T)}</div><b>Action</b><div>${esc(s.A)}</div><b>Result</b><div>${esc(s.R)}</div></div>
-  <textarea data-star="${s.id}" style="margin-top:10px;min-height:70px" placeholder="Moje szczegóły: konkretna decyzja, problem, wynik…">${esc(notes[s.id]||'')}</textarea></div>`).join('');
+  <div class="card"><h3>${esc(s.title)}</h3><div class="small muted" style="margin-bottom:8px">Use for: ${esc(s.use)}</div>
+  <div class="star"><b>Situation</b><div>${esc(s.S)}</div><b>Task</b><div>${esc(s.T)}</div><b>Action</b><div>${esc(s.A)}</div><b>Result</b><div>${esc(s.R)}</div><b>Challenge</b><div>${esc(s.C)}</div></div>
+  <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600;color:var(--accent)">Ready-to-say answer (≈60–90 s)</summary><div class="answer">${esc(s.ans)}</div></details>
+  <textarea data-star="${s.id}" style="margin-top:10px;min-height:70px" placeholder="My own details: a specific decision, defect found in UAT, outcome…">${esc(notes[s.id]||'')}</textarea></div>`).join('');
 document.getElementById('starList').addEventListener('input', e=>{ const id=e.target.dataset.star; if(id){ notes[id]=e.target.value; LS.set('notes',notes);} });
 
 // ---------- ASK ----------
