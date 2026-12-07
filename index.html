@@ -219,7 +219,69 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:9
       <tr><td>Ability to work under pressure and manage tight deadlines</td><td><span class="pill ok">Mocne</span></td><td>Cut-offy w Treasury i NAV</td></tr>
       <tr><td>Ability to learn / understand some technical implications of system design</td><td><span class="pill ok">Mocne</span></td><td>SQL, mapowania Xceptor, reguły w CRIMS, Appian</td></tr>
     </table>
+    <div class="note small" style="border-color:var(--accent);background:var(--accent-soft)">Dwa wymagania omówione szczegółowo niżej: <b>Knowledge of the SDLC</b> oraz <b>Agile Methodologies and Tools</b>.</div>
     <div class="note small">Oferta nie wspomina wprost o KYC/AML. Mówi o wymaganiach, artefaktach projektowych, UAT i wsparciu wdrożenia. To dokładnie Twój profil BA, więc buduj odpowiedzi wokół tych słów.</div>
+  </div>
+
+  <div class="card">
+    <h2>Czym jest SDLC?</h2>
+    <p><b>SDLC (Software Development Life Cycle)</b> to cykl życia wytwarzania oprogramowania: uporządkowany proces od pomysłu, przez budowę i testy, aż po wdrożenie i utrzymanie. Każda zmiana systemowa w banku przechodzi przez te fazy, a każda faza ma swoje artefakty i punkty kontrolne (governance, sign-offy).</p>
+    <table class="small" style="margin-top:10px">
+      <tr><th>Faza</th><th>Co się dzieje</th><th>Rola BA / Lead Analyst</th></tr>
+      <tr><td><b>1. Planning / Initiation</b></td><td>Problem biznesowy, zakres, cel, interesariusze, wstępna ocena kosztu i ryzyka</td><td>Business case, mapowanie interesariuszy, zakres</td></tr>
+      <tr><td><b>2. Requirements / Analysis</b></td><td>Zbieranie i analiza wymagań, proces AS-IS i TO-BE</td><td>BRD, User Stories, wymagania funkcjonalne, mapy procesów, analiza danych (SQL)</td></tr>
+      <tr><td><b>3. Design</b></td><td>Projekt rozwiązania: architektura, przepływy danych, mapowania, interfejsy</td><td>Wyjaśnianie wymagań IT, mapowania (np. Xceptor), reguły biznesowe</td></tr>
+      <tr><td><b>4. Build / Development</b></td><td>Programowanie i konfiguracja</td><td>Odpowiadanie na pytania deweloperów, zarządzanie zmianami w wymaganiach</td></tr>
+      <tr><td><b>5. Testing</b></td><td>Testy jednostkowe i systemowe (SIT) robi IT, testy akceptacyjne (UAT) robi biznes</td><td>Plan testów, scenariusze UAT, wykonanie, rejestr defektów, sign-off</td></tr>
+      <tr><td><b>6. Deployment / Go-live</b></td><td>Wdrożenie na produkcję, cutover, decyzja go / no-go</td><td>Checklista wdrożenia, komunikacja, weryfikacja po wdrożeniu</td></tr>
+      <tr><td><b>7. Maintenance / Post-implementation</b></td><td>Stabilizacja, early-life support, przekazanie do BAU, poprawki</td><td>Wsparcie po wdrożeniu, lessons learned, handover do BAU</td></tr>
+    </table>
+    <h3 style="margin-top:14px">Modele SDLC</h3>
+    <p><b>Waterfall (kaskadowy):</b> fazy idą po kolei, pełna dokumentacja (BRD) na początku, zmiany są kosztowne. Często spotykany przy projektach regulacyjnych, gdzie zakres jest z góry ustalony.</p>
+    <p><b>V-Model:</b> odmiana Waterfall, w której każdej fazie projektowania odpowiada faza testów (wymagania ↔ UAT, design ↔ testy systemowe).</p>
+    <p><b>Agile (zwinny):</b> praca w krótkich iteracjach, wymagania w formie User Stories, częste dostarczanie i feedback.</p>
+    <p><b>Hybrid (hybrydowy):</b> najczęstszy w dużych bankach. Governance i kamienie milowe są „waterfallowe”, a dostarczanie odbywa się w sprintach.</p>
+    <div class="answer" style="margin-top:10px"><b>Gotowa odpowiedź:</b>
+“To me the SDLC is the structured path a change takes — from initiation and requirements, through design, build and testing, to deployment and post-implementation support. As a BA I've been most hands-on in the requirements and testing phases — writing BRDs, designing and executing UAT, managing defects to sign-off — but I stay involved through go-live and the handover to BAU, as I did on Form 8A and the CRIMS migration.”</div>
+  </div>
+
+  <div class="card">
+    <h2>Agile: metodyki i narzędzia</h2>
+    <p><b>Agile</b> to podejście do dostarczania zmian w krótkich cyklach (iteracjach), z naciskiem na współpracę z biznesem, reagowanie na zmiany i szybkie dostarczanie działających kawałków rozwiązania. Wywodzi się z <i>Agile Manifesto</i> (2001): ludzie i interakcje ponad procesy, działające oprogramowanie ponad dokumentację, współpraca z klientem ponad negocjacje kontraktu, reagowanie na zmiany ponad trzymanie się planu.</p>
+
+    <h3 style="margin-top:14px">Metodyki</h3>
+    <table class="small">
+      <tr><th>Metodyka</th><th>Na czym polega</th></tr>
+      <tr><td><b>Scrum</b></td><td>Najpopularniejsza. Praca w <b>sprintach</b> (zwykle 2 tygodnie).<br><b>Role:</b> Product Owner (priorytety, backlog), Scrum Master (proces), Development Team.<br><b>Wydarzenia:</b> Sprint Planning, Daily Stand-up (15 min), Sprint Review (demo), Retrospective.<br><b>Artefakty:</b> Product Backlog, Sprint Backlog, Increment.</td></tr>
+      <tr><td><b>Kanban</b></td><td>Ciągły przepływ pracy na tablicy (To Do → In Progress → Done) z limitami WIP (work in progress). Bez sprintów. Dobry dla zespołów z ciągłym napływem zadań, np. kolejne onboardingi klientów.</td></tr>
+      <tr><td><b>Scrumban</b></td><td>Połączenie Scrum i Kanban: regularne planowanie plus ciągły przepływ.</td></tr>
+      <tr><td><b>SAFe</b> (Scaled Agile Framework)</td><td>Agile w skali dużej organizacji: wiele zespołów, Program Increments (PI) planowane co ~10–12 tygodni, PI Planning. Popularny w dużych bankach.</td></tr>
+      <tr><td><b>Lean</b></td><td>Eliminacja marnotrawstwa i skracanie czasu dostarczenia wartości. Blisko związany z usprawnianiem procesów.</td></tr>
+    </table>
+
+    <h3 style="margin-top:14px">Kluczowe pojęcia (BA w Agile)</h3>
+    <p><b>User Story:</b> <i>“As a [role], I want [capability], so that [benefit].”</i><br>
+    <b>Acceptance Criteria:</b> warunki, które musi spełnić story, często w formacie <i>Given / When / Then</i>.<br>
+    <b>Epic:</b> duża funkcjonalność dzielona na wiele stories.<br>
+    <b>Backlog refinement (grooming):</b> doprecyzowanie i szacowanie stories przed sprintem.<br>
+    <b>Definition of Ready / Done:</b> kiedy story jest gotowa do pracy i kiedy jest zakończona.<br>
+    <b>Story points / velocity:</b> szacowanie wysiłku i tempo zespołu.<br>
+    <b>MVP:</b> minimalna wersja, która dostarcza wartość.</p>
+
+    <h3 style="margin-top:14px">Narzędzia</h3>
+    <table class="small">
+      <tr><th>Narzędzie</th><th>Do czego służy</th></tr>
+      <tr><td><b>Jira</b> (Atlassian)</td><td>Backlog, User Stories, sprinty, tablice Scrum/Kanban, śledzenie defektów. Standard rynkowy.</td></tr>
+      <tr><td><b>Confluence</b> (Atlassian)</td><td>Dokumentacja: BRD, wymagania, notatki ze spotkań, procedury. Zwykle w parze z Jira.</td></tr>
+      <tr><td><b>Azure DevOps</b> / <b>Rally</b></td><td>Alternatywy dla Jira: zarządzanie backlogiem, sprintami i wydaniami.</td></tr>
+      <tr><td><b>HP ALM / qTest / Zephyr / Xray</b></td><td>Zarządzanie testami: przypadki testowe, wykonanie UAT, defekty, traceability.</td></tr>
+      <tr><td><b>ServiceNow</b></td><td>Change management, incydenty, wnioski o zmiany produkcyjne.</td></tr>
+      <tr><td><b>MS Project / Smartsheet / Excel</b></td><td>Plany projektów, kamienie milowe, trackery.</td></tr>
+      <tr><td><b>Visio / Lucidchart / Miro</b></td><td>Mapy procesów (BPMN), diagramy przepływu, warsztaty.</td></tr>
+    </table>
+    <div class="note small"><b>Uczciwa granica:</b> wymieniaj tylko narzędzia, których faktycznie używałeś. Jeśli nie pracowałeś w Scrumie formalnie, powiedz, że znasz zasady i dostosujesz się do frameworku zespołu. Dobre pytanie zwrotne: <i>“Which delivery methodology and tools does the team use?”</i></div>
+    <div class="answer" style="margin-top:10px"><b>Gotowa odpowiedź:</b>
+“My projects have mostly followed a hybrid model — waterfall-style governance and sign-offs, with iterative delivery and close day-to-day collaboration with Technology. I'm comfortable writing requirements as user stories with clear acceptance criteria, working through a prioritised backlog and adapting scope as we learn. I'd adapt quickly to whatever framework and tooling the team uses — could you tell me how you run delivery here?”</div>
   </div>
 </section>
 
