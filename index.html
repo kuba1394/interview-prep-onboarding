@@ -59,6 +59,7 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}
 td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .q{cursor:pointer}
 .q .qhead{display:flex;gap:10px;align-items:flex-start}
+.q.topq{border-left:4px solid var(--warn)}
 .q .qnum{flex:0 0 auto;font-weight:700;color:var(--accent);min-width:28px}
 .q .qtitle{font-weight:600}
 .q .qpl{color:var(--muted);font-size:.88rem;margin-top:2px}
@@ -289,7 +290,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:9
 <section class="panel" id="p-trainer">
   <div class="card">
     <h2>Tryb treningu</h2>
-    <p class="muted small">Losuje pytanie. Odpowiedz <b>na głos</b> przed odsłonięciem wzoru (cel: 60–90 s). Potem oceń się. Pytania oznaczone „Do powtórki” wracają częściej.</p>
+    <p class="muted small">Losuje pytanie. Odpowiedz <b>na głos</b> przed odsłonięciem wzoru (cel: 60–90 s). Potem oceń się. Pytania oznaczone „Do powtórki” wracają częściej. Domyślnie losuje z <b>⭐ Top 7</b> (najbardziej prawdopodobne). Kliknij „Wszystkie”, żeby ćwiczyć wszystkie 21.</p>
     <div class="filters" id="trainerFilters"></div>
     <div class="row" style="justify-content:space-between;margin:6px 0 4px">
       <span class="pill" id="trCat">—</span>
@@ -324,7 +325,8 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:9
 <section class="panel" id="p-questions">
   <div class="card">
     <h2>Pytania i sugerowane odpowiedzi</h2>
-    <p class="muted small">Kliknij pytanie, żeby rozwinąć odpowiedź. Ucz się <b>faktów i struktury</b>, nie słowo w słowo.</p>
+    <p class="muted small">Kliknij pytanie, żeby rozwinąć odpowiedź. Ucz się <b>faktów i struktury</b>, nie słowo w słowo. Pytania z ⭐ to <b>Top 7</b>, czyli najbardziej prawdopodobne na tej rozmowie. Zacznij od nich.</p>
+    <div class="note small" id="topInfo" style="display:none"><b>Top 7 w kolejności przygotowania.</b> To rozmowa z peers z Custody Implementations, więc najpewniej padną: przedstawienie się, przełożenie Twojego doświadczenia na ich pracę, praktyka onboardingu, prowadzenie wdrożenia end-to-end, priorytety, usprawnienia i pytanie o lukę domenową. Jeśli masz mało czasu, opanuj najpierw te 7 pytań, potem historie STAR.</div>
     <div class="filters" id="qFilters"></div>
     <div class="row" style="margin-bottom:10px">
       <button class="btn small" id="expandAll">Rozwiń wszystkie</button>
@@ -657,18 +659,33 @@ function statusHtml(id){ const r = rating[id]; if(!r) return '<span class="statu
 
 // ---------- questions list ----------
 let qFilter = 'all';
+// ---------- TOP 7: most likely questions ----------
+const TOP = {
+  q1:'Prawie pewne: otwiera każdą rozmowę.',
+  q2:'Peers z Custody na pewno zapytają, jak Twoje tło (NAV, Trustee) przekłada się na ich pracę.',
+  q4:'Klasyczne pytanie praktyków z Custody Implementations. Sprawdza, czy rozumiesz ich świat.',
+  q7:'Rdzeń ogłoszenia: wymagania → artefakty → UAT → post-implementation support.',
+  q12:'Wiele równoległych onboardingów i deadline\'y to codzienność tego zespołu.',
+  q14:'„Desire to improve processes” jest wprost w wymaganiach, a Ty masz mocne liczby.',
+  q3:'Luka domenowa to oczywisty temat do sprawdzenia. Lepiej mieć gotową, spokojną odpowiedź.'
+};
+const TOP_ORDER = ['q1','q2','q4','q7','q12','q14','q3'];
+Q.forEach(q=>{ q.top = TOP[q.id] || null; });
+
 function renderFilters(el, current, onPick, extra){
-  const opts = [['all','Wszystkie'], ...Object.entries(CATS), ...(extra||[])];
+  const opts = [['all','Wszystkie'], ['top','⭐ Top 7: najbardziej prawdopodobne'], ...Object.entries(CATS), ...(extra||[])];
   el.innerHTML = opts.map(([k,v])=>`<button data-k="${k}" class="${k===current?'on':''}">${v}</button>`).join('');
   el.onclick = e=>{ if(e.target.dataset.k){ onPick(e.target.dataset.k); } };
 }
 function renderQuestions(){
   renderFilters(document.getElementById('qFilters'), qFilter, k=>{qFilter=k;renderQuestions();}, [['again','Do powtórki']]);
-  const list = Q.filter(q=> qFilter==='all' || q.cat===qFilter || (qFilter==='again' && rating[q.id]==='again'));
+  let list = Q.filter(q=> qFilter==='all' || q.cat===qFilter || (qFilter==='top' && q.top) || (qFilter==='again' && rating[q.id]==='again'));
+  if(qFilter==='top') list.sort((a,b)=>TOP_ORDER.indexOf(a.id)-TOP_ORDER.indexOf(b.id));
+  const topInfo = document.getElementById('topInfo'); if(topInfo) topInfo.style.display = qFilter==='top' ? 'block' : 'none';
   document.getElementById('qList').innerHTML = list.map(q=>`
-    <div class="card q" data-id="${q.id}">
+    <div class="card q${q.top?' topq':''}" data-id="${q.id}">
       <div class="qhead"><div class="qnum">${Q.indexOf(q)+1}.</div>
-        <div style="flex:1"><div class="qtitle">${esc(q.en)}</div><div class="qpl">${esc(q.pl)} · <span class="pill">${CATS[q.cat]}</span></div></div>
+        <div style="flex:1"><div class="qtitle">${q.top?'⭐ ':''}${esc(q.en)}</div><div class="qpl">${esc(q.pl)} · <span class="pill">${CATS[q.cat]}</span>${q.top?' <span class="pill warn">Top 7</span>':''}</div>${q.top?`<div class="small" style="color:var(--warn);margin-top:4px">Dlaczego prawdopodobne: ${esc(q.top)}</div>`:''}</div>
         ${statusHtml(q.id)}
       </div>
       <div class="body">
@@ -693,10 +710,10 @@ document.getElementById('expandAll').onclick = ()=>document.querySelectorAll('#q
 document.getElementById('collapseAll').onclick = ()=>document.querySelectorAll('#qList .q').forEach(c=>c.classList.remove('open'));
 
 // ---------- trainer ----------
-let trFilter = 'all', cur = null, timer = null, secs = 0, lastId = null;
+let trFilter = 'top', cur = null, timer = null, secs = 0, lastId = null;
 const trQ = document.getElementById('trQ'), trTimer = document.getElementById('trTimer');
 function renderTrFilters(){ renderFilters(document.getElementById('trainerFilters'), trFilter, k=>{trFilter=k;renderTrFilters();}, [['notknown','Jeszcze nie umiem']]); }
-function pool(){ return Q.filter(q=> trFilter==='all' || q.cat===trFilter || (trFilter==='notknown' && rating[q.id]!=='known')); }
+function pool(){ return Q.filter(q=> trFilter==='all' || q.cat===trFilter || (trFilter==='top' && q.top) || (trFilter==='notknown' && rating[q.id]!=='known')); }
 function pick(){
   const p = pool(); if(!p.length){ trQ.textContent='Wszystko w tym filtrze opanowane! 🎉'; return null; }
   const w = p.map(q=> ({again:5, ok:3, known:1}[rating[q.id]] || 4) * (q.id===lastId && p.length>1 ? 0 : 1));
@@ -709,7 +726,7 @@ document.getElementById('trNext').onclick = ()=>{
   stopTimer(); secs=0; trTimer.textContent='0:00'; trTimer.classList.remove('over');
   cur = pick(); if(!cur) return; lastId = cur.id;
   trQ.textContent = cur.en; document.getElementById('trQpl').textContent = cur.pl;
-  document.getElementById('trCat').textContent = CATS[cur.cat];
+  document.getElementById('trCat').textContent = (cur.top ? '⭐ Top 7 · ' : '') + CATS[cur.cat];
   document.getElementById('trAnswer').style.display='none';
   document.getElementById('trRate').style.display='none';
   document.getElementById('trNotes').value = notes[cur.id]||'';
