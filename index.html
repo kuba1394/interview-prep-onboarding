@@ -113,6 +113,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:9
   <button data-t="start" class="on">Start</button>
   <button data-t="job">Stanowisko</button>
   <button data-t="trainer">🎯 Trening</button>
+  <button data-t="listen">🎧 Słuchaj</button>
   <button data-t="questions">Pytania i odpowiedzi</button>
   <button data-t="star">STAR stories (EN)</button>
   <button data-t="ask">Moje pytania</button>
@@ -318,6 +319,41 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:9
     <div class="progress"><div id="progBar"></div></div>
     <div class="small muted" id="progTxt"></div>
     <div class="row" style="margin-top:10px"><button class="btn small" id="resetProg">Wyzeruj oceny</button></div>
+  </div>
+</section>
+
+<!-- LISTEN -->
+<section class="panel" id="p-listen">
+  <div class="card">
+    <h2>🎧 Lektor: słuchaj pytań i odpowiedzi</h2>
+    <p class="muted small">Przeglądarka czyta na głos pytanie, robi przerwę na Twoją odpowiedź (powiedz ją na głos lub w myślach), a potem czyta wzorcową odpowiedź. Możesz przełączyć się na inną kartę i słuchać w tle. <b>Na telefonie</b> czytanie zwykle zatrzymuje się po zablokowaniu ekranu, więc zostaw ekran włączony.</p>
+    <div class="small muted" style="margin:8px 0 4px">Co czytać:</div>
+    <div class="filters" id="lsSource"></div>
+    <div class="small muted" style="margin:4px 0">Tryb:</div>
+    <div class="filters" id="lsMode"></div>
+    <div class="grid2 small" style="margin-top:6px">
+      <label>Głos (angielski):<br><select id="lsVoice" style="width:100%;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></select></label>
+      <div>
+        <label>Tempo: <b id="lsRateV">1.0×</b><br><input type="range" id="lsRate" min="0.7" max="1.3" step="0.05" value="1" style="width:100%"></label>
+        <label>Przerwa na Twoją odpowiedź: <b id="lsPauseV">10 s</b><br><input type="range" id="lsPause" min="0" max="60" step="5" value="10" style="width:100%"></label>
+      </div>
+    </div>
+    <div class="row small" style="margin-top:6px;gap:14px">
+      <label><input type="checkbox" id="lsLoop" checked> Zapętl</label>
+      <label><input type="checkbox" id="lsShuffle"> Losowa kolejność</label>
+      <label><input type="checkbox" id="lsTips"> Czytaj też wskazówki (PL)</label>
+    </div>
+    <div class="row" style="margin:14px 0">
+      <button class="btn" id="lsPrev" title="Poprzednie">⏮</button>
+      <button class="btn primary" id="lsPlay">▶ Odtwarzaj</button>
+      <button class="btn" id="lsNext" title="Następne">⏭</button>
+      <button class="btn" id="lsStop">⏹ Stop</button>
+      <span class="small muted" id="lsPos"></span>
+    </div>
+    <div class="pill" id="lsPhase">—</div>
+    <div class="trainer-q" id="lsQ" style="margin-top:8px">Kliknij „Odtwarzaj”.</div>
+    <div class="answer" id="lsA" style="display:none"></div>
+    <div class="note small" id="lsNoTTS" style="display:none">Ta przeglądarka nie obsługuje syntezy mowy. Użyj Chrome, Edge albo Safari.</div>
   </div>
 </section>
 
@@ -792,6 +828,130 @@ function renderChecks(){
   document.getElementById('checkList').innerHTML = CHECK.map((c,i)=>`<label class="check ${checks[i]?'done':''}"><input type="checkbox" data-c="${i}" ${checks[i]?'checked':''}><span>${esc(c)}</span></label>`).join('');
 }
 document.getElementById('checkList').addEventListener('change', e=>{ const i=e.target.dataset.c; if(i!==undefined){ checks[i]=e.target.checked; LS.set('checks',checks); renderChecks(); } });
+
+// ---------- LISTEN (text-to-speech) ----------
+const TTS = window.speechSynthesis;
+const lsEl = id=>document.getElementById('ls'+id);
+const lsCfg = Object.assign({src:'top', mode:'qa', rate:1, pause:10, voice:'', loop:true, shuffle:false, tips:false}, LS.get('ls', {}));
+let lsItems = [], lsIdx = 0, lsGen = 0, lsPlaying = false, lsVoices = [], actx = null, lsSrcNode = null;
+const LS_SRC = [['top','⭐ Top 7'], ['all','Wszystkie 21 pytań'], ['star','STAR stories (gotowe odpowiedzi)']];
+const LS_MODE = [['qa','Pytanie → przerwa → odpowiedź'], ['q','Same pytania (sprawdź się)'], ['a','Jak audiobook (bez przerwy)']];
+function lsSave(){ LS.set('ls', lsCfg); }
+function lsShuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function lsBuild(){
+  let items;
+  if(lsCfg.src==='star') items = STAR.map((s,i)=>({q:s.title, qs:'Story '+(i+1)+'. '+s.title, a:s.ans, tip:null}));
+  else {
+    const src = lsCfg.src==='top' ? TOP_ORDER.map(id=>Q.find(q=>q.id===id)) : Q;
+    items = src.map(q=>({q:q.en, qs:'Question '+(Q.indexOf(q)+1)+'. '+q.en, a:q.a, tip:q.tip||null}));
+  }
+  lsItems = lsCfg.shuffle ? lsShuffle(items) : items;
+}
+const lsClean = s => s.replace(/\*\*/g,'').replace(/[—–]/g,', ').replace(/→/g,' to ').replace(/·/g,', ').replace(/\s*\/\s*/g,', ').replace(/\s+/g,' ').trim();
+function lsChunks(s){
+  const out = [];
+  (lsClean(s).match(/[^.!?;:]+[.!?;:]*/g) || [lsClean(s)]).forEach(c=>{
+    c = c.trim(); if(!c) return;
+    while(c.length > 220){ let k = c.lastIndexOf(', ', 200); if(k < 60) k = c.indexOf(' ', 200); if(k < 0) break; out.push(c.slice(0,k+1)); c = c.slice(k+1).trim(); }
+    if(c) out.push(c);
+  });
+  return out;
+}
+function lsPickVoice(){
+  const en = lsVoices.filter(v=>/^en/i.test(v.lang));
+  return en.find(v=>v.voiceURI===lsCfg.voice) || en.find(v=>/natural/i.test(v.name) && /en-GB/i.test(v.lang)) || en.find(v=>/natural/i.test(v.name))
+      || en.find(v=>/Google UK English/i.test(v.name)) || en.find(v=>/en-GB/i.test(v.lang)) || en.find(v=>/en-US/i.test(v.lang)) || en[0] || null;
+}
+function lsLoadVoices(){
+  if(!TTS) return;
+  lsVoices = TTS.getVoices();
+  const en = lsVoices.filter(v=>/^en/i.test(v.lang)), cur = lsPickVoice();
+  lsEl('Voice').innerHTML = en.map(v=>`<option value="${esc(v.voiceURI)}" ${cur&&v.voiceURI===cur.voiceURI?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('') || '<option value="">Domyślny głos</option>';
+}
+function lsSay(text, lang, gen){
+  return new Promise(res=>{
+    if(gen!==lsGen) return res();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = lang==='pl' ? lsVoices.find(v=>/^pl/i.test(v.lang)) : lsPickVoice();
+    if(lang==='pl' && !v) return res();
+    if(v){ u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
+    u.rate = lsCfg.rate;
+    let done = false; const fin = ()=>{ if(!done){ done = true; res(); } };
+    u.onend = fin; u.onerror = fin;
+    TTS.speak(u);
+  });
+}
+async function lsSayAll(text, lang, gen){ for(const c of lsChunks(text)){ if(gen!==lsGen) return; await lsSay(c, lang, gen); } }
+// waits use a silent audio buffer, so they keep time even when the tab is in the background
+function lsWait(sec, gen){
+  return new Promise(res=>{
+    if(gen!==lsGen || sec<=0) return res();
+    try{
+      const b = actx.createBuffer(1, Math.max(1, Math.round(actx.sampleRate*sec)), actx.sampleRate);
+      const s = actx.createBufferSource(); s.buffer = b; s.connect(actx.destination);
+      s.onended = ()=>{ if(lsSrcNode===s) lsSrcNode = null; res(); }; lsSrcNode = s; s.start();
+    }catch(e){ setTimeout(res, sec*1000); }
+  });
+}
+function lsBeep(){ try{ const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = 880; g.gain.value = 0.06; o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime+0.15); }catch(e){} }
+function lsPhase(t){ lsEl('Phase').textContent = t; }
+function lsShow(it, showA){
+  lsEl('Q').textContent = it.q; lsEl('A').innerHTML = md(it.a); lsEl('A').style.display = showA ? 'block' : 'none';
+  lsEl('Pos').textContent = `${lsIdx+1} / ${lsItems.length}`;
+}
+function lsUI(){ lsEl('Play').textContent = lsPlaying ? '⏸ Pauza' : (lsIdx>0 ? '▶ Wznów' : '▶ Odtwarzaj'); }
+function lsHalt(){ lsGen++; lsPlaying = false; if(TTS) TTS.cancel(); if(lsSrcNode){ try{ lsSrcNode.stop(); }catch(e){} } lsUI(); }
+async function lsRun(){
+  lsHalt(); const gen = ++lsGen; lsPlaying = true; lsUI();
+  while(gen===lsGen){
+    if(lsIdx >= lsItems.length){
+      if(!lsCfg.loop){ lsHalt(); lsIdx = 0; lsPhase('Koniec'); lsUI(); return; }
+      lsIdx = 0; if(lsCfg.shuffle) lsBuild();
+    }
+    const it = lsItems[lsIdx]; lsShow(it, lsCfg.mode==='a');
+    lsPhase('🔊 Pytanie'); await lsSayAll(it.qs, 'en', gen); if(gen!==lsGen) return;
+    if(lsCfg.mode!=='a'){
+      for(let s = lsCfg.pause; s > 0; s--){ lsPhase(`🗣️ Twoja kolej… ${s} s`); await lsWait(1, gen); if(gen!==lsGen) return; }
+      if(lsCfg.pause > 0) lsBeep();
+    }
+    if(lsCfg.mode!=='q'){
+      lsEl('A').style.display = 'block'; lsPhase('🔊 Odpowiedź');
+      await lsWait(0.4, gen); await lsSayAll(it.a, 'en', gen); if(gen!==lsGen) return;
+      if(it.tip && lsCfg.tips){ lsPhase('🔊 Wskazówka'); await lsSayAll('Wskazówka. '+it.tip, 'pl', gen); if(gen!==lsGen) return; }
+    }
+    await lsWait(1.5, gen); if(gen!==lsGen) return;
+    lsIdx++;
+  }
+}
+function lsRenderOpts(){
+  lsEl('Source').innerHTML = LS_SRC.map(([k,v])=>`<button data-k="${k}" class="${k===lsCfg.src?'on':''}">${v}</button>`).join('');
+  lsEl('Mode').innerHTML = LS_MODE.map(([k,v])=>`<button data-k="${k}" class="${k===lsCfg.mode?'on':''}">${v}</button>`).join('');
+}
+function lsReset(){ const was = lsPlaying; lsHalt(); lsBuild(); lsIdx = 0; lsRenderOpts(); if(lsItems.length) lsShow(lsItems[0], false); lsPhase('—'); lsUI(); if(was) lsRun(); }
+(function lsInit(){
+  if(!TTS){ lsEl('NoTTS').style.display = 'block'; lsEl('Play').disabled = true; }
+  lsEl('Rate').value = lsCfg.rate; lsEl('RateV').textContent = (+lsCfg.rate).toFixed(2).replace(/0$/,'')+'×';
+  lsEl('Pause').value = lsCfg.pause; lsEl('PauseV').textContent = lsCfg.pause+' s';
+  lsEl('Loop').checked = lsCfg.loop; lsEl('Shuffle').checked = lsCfg.shuffle; lsEl('Tips').checked = lsCfg.tips;
+  lsLoadVoices(); if(TTS && 'onvoiceschanged' in TTS) TTS.onvoiceschanged = lsLoadVoices;
+  lsBuild(); lsRenderOpts(); lsShow(lsItems[0], false);
+  lsEl('Source').onclick = e=>{ const k = e.target.dataset.k; if(k){ lsCfg.src = k; lsSave(); lsReset(); } };
+  lsEl('Mode').onclick = e=>{ const k = e.target.dataset.k; if(k){ lsCfg.mode = k; lsSave(); lsRenderOpts(); } };
+  lsEl('Voice').onchange = e=>{ lsCfg.voice = e.target.value; lsSave(); };
+  lsEl('Rate').oninput = e=>{ lsCfg.rate = +e.target.value; lsEl('RateV').textContent = lsCfg.rate.toFixed(2).replace(/0$/,'')+'×'; lsSave(); };
+  lsEl('Pause').oninput = e=>{ lsCfg.pause = +e.target.value; lsEl('PauseV').textContent = lsCfg.pause+' s'; lsSave(); };
+  lsEl('Loop').onchange = e=>{ lsCfg.loop = e.target.checked; lsSave(); };
+  lsEl('Shuffle').onchange = e=>{ lsCfg.shuffle = e.target.checked; lsSave(); lsReset(); };
+  lsEl('Tips').onchange = e=>{ lsCfg.tips = e.target.checked; lsSave(); };
+  lsEl('Play').onclick = ()=>{
+    if(lsPlaying){ lsHalt(); lsPhase('⏸ Pauza'); return; }
+    try{ actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); }catch(e){}
+    lsRun();
+  };
+  lsEl('Stop').onclick = ()=>{ lsHalt(); lsIdx = 0; lsShow(lsItems[0], false); lsPhase('—'); lsUI(); };
+  const jump = d=>{ lsIdx = (lsIdx + d + lsItems.length) % lsItems.length; if(lsPlaying) lsRun(); else { lsShow(lsItems[lsIdx], false); lsUI(); } };
+  lsEl('Next').onclick = ()=>jump(1); lsEl('Prev').onclick = ()=>jump(-1);
+})();
 
 // ---------- init ----------
 renderQuestions(); renderTrFilters(); renderAsk(); renderChecks(); updateProgress();
