@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Interview Prep Trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#1b2330; --muted:#5d6878; --line:#e3e7ee;
+  --accent:#1f5fd1; --accent-soft:#e8f0fd; --ok:#1d8a4e; --ok-soft:#e5f5ec;
+  --warn:#b26a00; --warn-soft:#fdf3e1; --bad:#c23b3b; --bad-soft:#fbe9e9;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f141b; --card:#171e28; --ink:#e7ebf1; --muted:#9aa5b5; --line:#273140;
+    --accent:#6ea0ff; --accent-soft:#1c2a44; --ok:#4cc488; --ok-soft:#16301f;
+    --warn:#f0b04a; --warn-soft:#33270f; --bad:#ef7676; --bad-soft:#3a1a1a;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f141b; --card:#171e28; --ink:#e7ebf1; --muted:#9aa5b5; --line:#273140;
+  --accent:#6ea0ff; --accent-soft:#1c2a44; --ok:#4cc488; --ok-soft:#16301f;
+  --warn:#f0b04a; --warn-soft:#33270f; --bad:#ef7676; --bad-soft:#3a1a1a;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55;font-size:16px}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 80px}
+header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+h1{font-size:1.55rem;margin:0;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:.92rem;margin-top:2px}
+.countdown{font-size:.85rem;background:var(--accent-soft);color:var(--accent);padding:6px 12px;border-radius:999px;font-weight:600;white-space:nowrap}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px;border-bottom:1px solid var(--line);margin-bottom:18px;scrollbar-width:thin}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 13px;border-radius:9px;font:inherit;font-size:.9rem;cursor:pointer;font-weight:500}
+nav.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+section.panel{display:none} section.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:14px}
+h2{font-size:1.2rem;margin:4px 0 12px} h3{font-size:1.02rem;margin:0 0 8px}
+p{margin:.4em 0}
+.muted{color:var(--muted)} .small{font-size:.86rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}}
+.pill{display:inline-block;font-size:.74rem;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-right:5px;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)}
+.note{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:8px;margin:10px 0}
+.note.blue{border-color:var(--accent);background:var(--accent-soft)}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:9px;font:inherit;font-size:.9rem;cursor:pointer;font-weight:500}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.q{cursor:pointer}
+.q .qhead{display:flex;gap:10px;align-items:flex-start}
+.q .qnum{flex:0 0 auto;font-weight:700;color:var(--accent);min-width:28px}
+.q .qtitle{font-weight:600}
+.q .qpl{color:var(--muted);font-size:.88rem;margin-top:2px}
+.q .body{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.q.open .body{display:block}
+.answer{background:var(--bg);border-radius:9px;padding:12px 14px;margin:8px 0;white-space:pre-line}
+.tip{font-size:.9rem;color:var(--warn);margin-top:6px}
+.tip b{color:inherit}
+.status{flex:0 0 auto;font-size:.74rem;font-weight:600;padding:2px 8px;border-radius:999px;margin-left:auto;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.filters button{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:5px 11px;border-radius:999px;font:inherit;font-size:.82rem;cursor:pointer}
+.filters button.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.progress>div{height:100%;background:var(--ok);width:0;transition:width .3s}
+/* trainer */
+.trainer-q{font-size:1.25rem;font-weight:600;margin:6px 0}
+.timer{font-variant-numeric:tabular-nums;font-size:2.2rem;font-weight:700;letter-spacing:.02em}
+.timer.over{color:var(--bad)}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;padding:10px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check:last-child{border-bottom:0}
+.check input{margin-top:5px;width:17px;height:17px;flex:0 0 auto;accent-color:var(--ok)}
+.check.done span{color:var(--muted);text-decoration:line-through}
+.star{display:grid;grid-template-columns:90px 1fr;gap:6px 12px;font-size:.93rem}
+.star b{color:var(--accent)}
+.timeline{display:grid;gap:8px}
+.tl{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:start}
+.tl .t{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.kw{display:flex;flex-wrap:wrap;gap:6px}
+.kw span{background:var(--accent-soft);color:var(--accent);padding:3px 10px;border-radius:7px;font-size:.85rem;font-weight:500}
+.msg{font-size:1.02rem;padding:10px 0;border-bottom:1px solid var(--line)} .msg:last-child{border:0}
+.foot{margin-top:30px;color:var(--muted);font-size:.8rem;text-align:center}
+.theme-t{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:6px 10px;cursor:pointer;font:inherit;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div>
+    <h1>Client Onboarding Lead Analyst: przygotowanie</h1>
+    <div class="sub">Custody Implementations · Etap 1: Peer &amp; Technical Fit · 45 min · VP Lead Analysts (Warszawa &amp; Olsztyn)</div>
+  </div>
+  <div class="row">
+    <span class="countdown" id="progressPill">0% opanowane</span>
+    <button class="theme-t" id="themeBtn" title="Zmień motyw">◐</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-t="start" class="on">Start</button>
+  <button data-t="trainer">🎯 Trening</button>
+  <button data-t="questions">Pytania i odpowiedzi</button>
+  <button data-t="star">Historie STAR</button>
+  <button data-t="ask">Moje pytania</button>
+  <button data-t="tech">Techniczne</button>
+  <button data-t="checklist">Checklista</button>
+  <button data-t="cheat">Ściąga</button>
+</nav>
+
+<!-- START -->
+<section class="panel on" id="p-start">
+  <div class="card">
+    <h2>Najważniejsza strategia</h2>
+    <p>To rozmowa z <b>przyszłymi kolegami z zespołu</b> (Peers / Senior SMEs, oboje VP), nie z HR-em. Sprawdzą trzy rzeczy: <b>praktyczną wiedzę</b> (Custody, Fund Services, BA/PM), <b>samodzielność</b> i <b>chemię zespołową</b>.</p>
+    <div class="grid2" style="margin-top:12px">
+      <div>
+        <h3>✅ Graj tym</h3>
+        <p><b>Znasz „downstream impact”.</b> W Trustee pracujesz na danych z Multifonds, wyciągach Custody i mapowaniach Xceptor. Wiesz, co się dzieje, gdy klient lub rachunek zostanie źle skonfigurowany: błędne komunikaty SWIFT, rozjazdy w rekoncyliacjach, opóźnione rozliczenia.</p>
+        <p><b>Wdrożenia end-to-end i SDLC:</b> BRD → milestones → UAT → go-live → przekazanie do BAU.</p>
+        <p><b>Ton peer-to-peer</b> i znajomość Citi od środka (governance, kontrole, narzędzia).</p>
+      </div>
+      <div>
+        <h3>⚠️ Uważaj na to</h3>
+        <p><b>Nie udawaj eksperta od KYC/AML ani od samego onboardingu.</b> Przyznaj lukę spokojnie i pokaż, jak ją zamkniesz.</p>
+        <p><b>Używaj precyzyjnych czasowników:</b> „I led the BA workstream”, „I coordinated with Technology”, „I contributed to…”.</p>
+        <p><b>Nie wymyślaj metryk.</b> Liczby tylko z CV: 90%, 85%, 70%, ~3 h/dzień.</p>
+      </div>
+    </div>
+    <div class="note blue small"><b>Jak łączyć oba przewodniki:</b> zespół to <i>Custody Implementations</i>, więc rozmowa będzie raczej o setupie rachunków, SSI, łączności SWIFT i UAT niż o KYC. Mów pewnie o tym, co realnie robiłeś po stronie odbiorcy danych Custody. Przy KYC/AML i formalnym zarządzaniu ludźmi bądź ostrożny.</div>
+  </div>
+
+  <div class="card">
+    <h2>Twoje dopasowanie (realistycznie)</h2>
+    <table>
+      <tr><th>Obszar</th><th>Ocena</th><th>Argument</th></tr>
+      <tr><td>Business analysis / requirements</td><td><span class="pill ok">Mocne</span></td><td>BRD, analiza potrzeb, mapowania Xceptor, procesy</td></tr>
+      <tr><td>UAT / SDLC / implementation</td><td><span class="pill ok">Mocne</span></td><td>Scenariusze testowe, UAT hands-on, sign-off</td></tr>
+      <tr><td>Custody / Fund Services data</td><td><span class="pill ok">Mocne</span></td><td>Multifonds, wyciągi custody i fund accounting, NAV, reco</td></tr>
+      <tr><td>Banking operations / controls</td><td><span class="pill ok">Mocne</span></td><td>Citi, Goldman Sachs, IRM/CRIMS, SWIFT</td></tr>
+      <tr><td>Stakeholder coordination</td><td><span class="pill">Dobre</span></td><td>Operations, Technology, strony zewnętrzne</td></tr>
+      <tr><td>Project leadership / SME</td><td><span class="pill warn">Do udowodnienia</span></td><td>Form 8A i migracja IRM prowadzone samodzielnie</td></tr>
+      <tr><td>Client Onboarding / KYC / AML</td><td><span class="pill bad">Luka domenowa</span></td><td>Pokaż transferowalność i plan nauki</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Plan 45 minut (orientacyjny)</h2>
+    <div class="timeline">
+      <div class="tl"><div class="t">0–5</div><div>Przedstawienie się i obecna rola</div></div>
+      <div class="tl"><div class="t">5–15</div><div>Doświadczenie, motywacja, dopasowanie do Custody Implementations</div></div>
+      <div class="tl"><div class="t">15–30</div><div>Pytania kompetencyjne i projekty: wymagania, delivery, UAT, interesariusze, ryzyko</div></div>
+      <div class="tl"><div class="t">30–38</div><div>Sposób pracy, samodzielność, SME, SDLC/Agile, wiedza techniczna</div></div>
+      <div class="tl"><div class="t">38–45</div><div>Twoje pytania, zakres roli, kolejne etapy</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Słowa-klucze do wplecenia</h2>
+    <div class="kw">
+      <span>Downstream impact</span><span>SSIs</span><span>Static data</span><span>Account structure</span><span>SWIFT (MT/ISO)</span><span>Xceptor mappings</span><span>Multifonds</span><span>Custody statements</span><span>Reconciliation breaks</span><span>BRD</span><span>User Stories</span><span>UAT scenarios</span><span>Defect management</span><span>Go-live / BAU handover</span><span>Post-implementation support</span><span>Milestones &amp; dependencies</span><span>Escalation</span><span>Self-starter</span><span>SQL data validation</span><span>Transfer Agency</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINER -->
+<section class="panel" id="p-trainer">
+  <div class="card">
+    <h2>Tryb treningu</h2>
+    <p class="muted small">Losuje pytanie. Odpowiedz <b>na głos</b> przed odsłonięciem wzoru (cel: 60–90 s). Potem oceń się. Pytania oznaczone „Do powtórki” wracają częściej.</p>
+    <div class="filters" id="trainerFilters"></div>
+    <div class="row" style="justify-content:space-between;margin:6px 0 4px">
+      <span class="pill" id="trCat">—</span>
+      <span class="small muted" id="trCount"></span>
+    </div>
+    <div class="trainer-q" id="trQ">Kliknij „Losuj pytanie”, żeby zacząć.</div>
+    <div class="muted small" id="trQpl"></div>
+    <div class="row" style="margin:14px 0">
+      <div class="timer" id="trTimer">0:00</div>
+      <button class="btn primary" id="trNext">Losuj pytanie</button>
+      <button class="btn" id="trStart" disabled>▶ Start timera</button>
+      <button class="btn" id="trReveal" disabled>Pokaż wzór</button>
+    </div>
+    <textarea id="trNotes" placeholder="(Opcjonalnie) Twoje notatki / słowa-klucze do tej odpowiedzi. Zapisują się w tej przeglądarce."></textarea>
+    <div id="trAnswer" style="display:none"></div>
+    <div class="row" id="trRate" style="display:none;margin-top:10px">
+      <span class="small muted">Jak poszło?</span>
+      <button class="btn bad" data-r="again">Do powtórki</button>
+      <button class="btn" data-r="ok">Prawie</button>
+      <button class="btn ok" data-r="known">Umiem ✓</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Twój postęp</h3>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="small muted" id="progTxt"></div>
+    <div class="row" style="margin-top:10px"><button class="btn small" id="resetProg">Wyzeruj oceny</button></div>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+<section class="panel" id="p-questions">
+  <div class="card">
+    <h2>Pytania i sugerowane odpowiedzi</h2>
+    <p class="muted small">Kliknij pytanie, żeby rozwinąć odpowiedź. Ucz się <b>faktów i struktury</b>, nie słowo w słowo.</p>
+    <div class="filters" id="qFilters"></div>
+    <div class="row" style="margin-bottom:10px">
+      <button class="btn small" id="expandAll">Rozwiń wszystkie</button>
+      <button class="btn small" id="collapseAll">Zwiń wszystkie</button>
+    </div>
+  </div>
+  <div id="qList"></div>
+</section>
+
+<!-- STAR -->
+<section class="panel" id="p-star">
+  <div class="card">
+    <h2>Historie STAR: przygotuj 4–5</h2>
+    <p class="muted small">Situation → Task → Action → Result. Zapamiętaj fakty. Pod każdą historią dopisz własne szczegóły (zapisują się lokalnie w przeglądarce). Bez nazw klientów i danych poufnych.</p>
+  </div>
+  <div id="starList"></div>
+</section>
+
+<!-- ASK -->
+<section class="panel" id="p-ask">
+  <div class="card">
+    <h2>Pytania, które zadajesz Ty</h2>
+    <p class="muted small">Zaznacz 4–6 pytań, które chcesz zadać. Wybrane trafią do listy „Mój wybór” na dole. Zacznij od zakresu pracy, potem przejdź do odpowiedzialności i oczekiwań.</p>
+    <div id="askList"></div>
+  </div>
+  <div class="card">
+    <h3>Mój wybór (<span id="askCount">0</span>)</h3>
+    <ol id="askChosen" class="small"></ol>
+  </div>
+</section>
+
+<!-- TECH -->
+<section class="panel" id="p-tech">
+  <div class="card">
+    <h2>Pytania techniczne i domenowe</h2>
+    <p class="muted small">Peers z Custody mogą sprawdzić wiedzę praktyczną. Najpierw spróbuj odpowiedzieć sam, potem rozwiń.</p>
+  </div>
+  <div id="techList"></div>
+  <div class="card">
+    <h3>Mini-słowniczek Custody Implementations</h3>
+    <table class="small">
+      <tr><td><b>SSI</b></td><td>Standing Settlement Instructions: stałe instrukcje rozliczeniowe klienta (agent, rachunek, BIC). Błąd tutaj kończy się nieudanymi rozliczeniami.</td></tr>
+      <tr><td><b>Static data</b></td><td>Dane referencyjne klienta i rachunku: struktura rachunków, adresy, rezydencja podatkowa, harmonogram opłat.</td></tr>
+      <tr><td><b>SWIFT MT5xx</b></td><td>Komunikaty papierowe: MT54x to instrukcje i potwierdzenia rozliczeń, MT535 to wyciąg z pozycji, MT536/537 to transakcje i statusy. MT103/202 to płatności (znasz z Treasury). Migracja na ISO 20022.</td></tr>
+      <tr><td><b>Connectivity</b></td><td>Kanał komunikacji z klientem: SWIFT, pliki (SFTP), portal. Format i cut-offy muszą odpowiadać oczekiwaniom klienta.</td></tr>
+      <tr><td><b>Tax setup</b></td><td>Dokumentacja podatkowa (np. W-8BEN-E, stawki traktatowe, relief at source / reclaim).</td></tr>
+      <tr><td><b>Account opening</b></td><td>Otwarcie rachunków papierowych i gotówkowych na rynkach (sub-custodian network), dokumentacja rynkowa.</td></tr>
+      <tr><td><b>Go-live / BAU handover</b></td><td>Przekazanie klienta do zespołów operacyjnych po wdrożeniu, z okresem early-life support.</td></tr>
+    </table>
+    <p class="small muted">To ogólna wiedza branżowa do odświeżenia, nie opis procesów Citi. Jeśli nie znasz szczegółu, powiedz to wprost.</p>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section class="panel" id="p-checklist">
+  <div class="card">
+    <h2>Checklista na dziś wieczór</h2>
+    <div id="checkList"></div>
+  </div>
+  <div class="card">
+    <h2>Lead bez zawyżania doświadczenia</h2>
+    <p>✔ <i>„I led the business analysis workstream”</i>: gdy prowadziłeś analizę.</p>
+    <p>✔ <i>„I coordinated with Technology”</i>: gdy koordynowałeś współpracę.</p>
+    <p>✔ <i>„I contributed to the migration”</i>: gdy projekt był zespołowy.</p>
+    <p>✘ <i>„I managed the whole project”</i>: tylko jeśli odpowiadałeś za plan, budżet, zasoby i decyzje.</p>
+    <div class="note small">Pytanie o people management: <i>„My experience is primarily as a senior individual contributor, with project coordination, mentoring and stakeholder-facing responsibilities.”</i> Wspomnij role Supervisor (Fund Accounting &amp; NAV, Fund Trade): rekrutacje, szkolenia, rozwój pracowników. Nie przedstawiaj tego jako formalnego zarządzania zespołem dzisiaj.</div>
+  </div>
+</section>
+
+<!-- CHEAT -->
+<section class="panel" id="p-cheat">
+  <div class="card">
+    <h2>5 komunikatów, które mają zostać po rozmowie</h2>
+    <div class="msg">1. I understand complex investment banking operations, <b>including the downstream impact of custody setup</b>.</div>
+    <div class="msg">2. I can translate business needs into structured requirements and practical solutions.</div>
+    <div class="msg">3. I stay involved from analysis through UAT, go-live and BAU handover.</div>
+    <div class="msg">4. I use data and SQL to validate assumptions, investigate issues and support decisions.</div>
+    <div class="msg">5. I am a self-starter, ready to build the onboarding domain expertise quickly.</div>
+  </div>
+  <div class="card">
+    <h2>Liczby z CV (tylko te!)</h2>
+    <table class="small">
+      <tr><td><b>10 lat</b></td><td>IB Operations i Change (Citi + Goldman Sachs)</td></tr>
+      <tr><td><b>−90%</b></td><td>czasu manualnego procesu dla klienta (Citi Gold Award)</td></tr>
+      <tr><td><b>−85%</b></td><td>zapytań dzięki know-how z Trustee (Gratitude Sapphire &amp; Platinum)</td></tr>
+      <tr><td><b>−70%</b></td><td>czasu dziennej rekoncyliacji papierów (Best Practice Exchange)</td></tr>
+      <tr><td><b>~3 h/dzień</b></td><td>oszczędności z automatyzacji BAU w Treasury GS (Alteryx + SQL)</td></tr>
+      <tr><td><b>10+</b></td><td>projektów Alteryx/SQL/Tableau prowadzonych end-to-end w GS</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Zakończenie rozmowy</h2>
+    <div class="answer">Thank you, this has been very helpful. Based on what we discussed, I am genuinely interested in the opportunity — particularly the combination of business analysis, client-facing implementation work and ownership of delivery. I can see how my experience on the receiving end of custody data, together with my BRD and UAT background, would be relevant, and I'm keen to build deeper expertise in the onboarding domain. Is there anything in my background you would like me to clarify, or any concern about my fit that I could address?</div>
+    <p class="tip">Ostatnie pytanie daje im szansę powiedzieć o wątpliwościach, a Tobie odpowiedzieć na nie od razu. Potem zapytaj o kolejne etapy.</p>
+  </div>
+</section>
+
+<div class="foot">Prywatna strona do nauki. Odpowiedzi to baza do adaptacji, uzupełnij je własnymi, prawdziwymi szczegółami. Postęp i notatki zapisują się tylko w tej przeglądarce.</div>
+</div>
+
+<script>
+// ---------- storage helpers ----------
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem('prep_'+k); return v===null ? d : JSON.parse(v);}catch(e){return d;} },
+  set(k, v){ try{ localStorage.setItem('prep_'+k, JSON.stringify(v)); }catch(e){} }
+};
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+
+// ---------- data ----------
+const CATS = {
+  intro:'Otwarcie i motywacja',
+  fit:'Dopasowanie / Custody',
+  delivery:'Delivery i UAT',
+  people:'Interesariusze i priorytety',
+  self:'Mocne strony / SME',
+  tech:'Techniczne'
+};
+const Q = [
+ {id:'q1',cat:'intro',en:'Tell us about yourself — and why Custody Implementations / Client Onboarding?',pl:'Opowiedz o sobie i dlaczego ta rola?',
+  a:`I have around 10 years of experience in Investment Banking Operations and change, with a significant part of my career at Citi — currently as a Senior Business Analyst in the Trustee area — and supervisory and analytical roles at Goldman Sachs. My core strength is bridging Operations, Technology and external stakeholders to deliver operational and regulatory change: authoring BRDs, designing UAT scenarios and driving process automation.
+
+Some of the key initiatives I've worked on include the APAC Form 8A process, Transfer Agency and TA Payments, and the IRM migration from MIG21 to CRIMS.
+
+Moving into Client Onboarding within Custody Implementations feels like a natural step. Having worked extensively with custody statements, fund accounting workflows and reconciliations, I've seen first-hand how critical an accurate onboarding is for the whole client lifecycle. I want to bring my BA and delivery skills upstream — helping onboard institutional clients cleanly and acting as a reliable SME alongside the team.`,
+  tip:'60–90 sekund. Opowiedz historię, nie czytaj CV. Zakończ na tym, dlaczego właśnie ten zespół.'},
+ {id:'q2',cat:'fit',en:'Your background is NAV, Trustee and Derivatives. How does that translate into Custody Client Onboarding?',pl:'Jak Twoje doświadczenie przekłada się na Custody Implementations?',
+  a:`In Citi Trustee I work daily with Multifonds internal data alongside external custody and fund accounting statements. I've designed and maintained external-to-internal file mappings in Xceptor to ensure data integrity, delivered Transfer Agency and TA Payments projects, and earlier I analysed SWIFT payment messages in Corporate Treasury at Goldman Sachs.
+
+Custody Implementations is about translating client requirements into accurate account setups, connectivity, reporting and settlement workflows. Because I understand the downstream operational processes, SWIFT messaging and data mapping requirements, I can anticipate integration issues early and make sure clients are onboarded without creating bottlenecks for BAU teams.`,
+  tip:'To Twój główny argument: znasz drugą stronę medalu, czyli „downstream impact”.'},
+ {id:'q3',cat:'fit',en:'You do not have direct Client Onboarding experience. Why should we consider you?',pl:'Nie masz bezpośredniego doświadczenia w onboardingu. Dlaczego Ty?',
+  a:`That's fair — my direct experience has been in operations, regulatory change, fund services and investment compliance rather than a dedicated onboarding function. However, the core skills are highly transferable: understanding complex operational processes, identifying business and control requirements, working with multiple stakeholders, translating requirements into system changes and validating that the solution works.
+
+I'd approach the domain in a structured way: map the end-to-end onboarding journey, the key controls, data requirements, dependencies and pain points — and lean on SMEs like yourselves early on. And I'm not starting from zero: I've been on the receiving end of custody data for years.`,
+  tip:'Jedna z najważniejszych odpowiedzi. Przyznaj lukę spokojnie, pokaż plan jej zamknięcia i odwróć ją w atut (perspektywa downstream).'},
+ {id:'q4',cat:'fit',en:'What are the most critical things to get right during client onboarding to avoid issues later in BAU?',pl:'Co jest najbardziej krytyczne we wdrożeniu klienta Custody?',
+  a:`From my perspective on the receiving end of custody data, three things:
+
+First, **static data and account structure accuracy** — standing settlement instructions, tax setups and fee schedules right from day one.
+
+Second, **connectivity and reporting alignment** — SWIFT messages or file feeds (like the ones I mapped in Xceptor) matching the client's exact format expectations and cut-off times.
+
+Third, **thorough end-to-end UAT** involving both the client and the downstream operational teams, so there are no surprises once live trading or fund accounting begins.`,
+  tip:'Typowe pytanie od peers z Custody. Struktura „trzy rzeczy” brzmi pewnie. Możesz dodać przykład błędu, który widziałeś po stronie reconciliations.'},
+ {id:'q5',cat:'intro',en:'Why are you considering an internal move within Citi?',pl:'Dlaczego zmiana wewnętrzna?',
+  a:`I've gained valuable experience in my current team and I'm proud of the initiatives I've contributed to. At this stage I'm looking to broaden my scope, take greater ownership and work closer to the client. An internal move is attractive because I already understand Citi's control environment, governance and how Operations and Technology collaborate — so I can be productive quickly — while there's still a lot for me to learn in the target area.`,
+  tip:'Pozytywnie, bez narzekania na obecny zespół.'},
+ {id:'q6',cat:'intro',en:'What do you understand about the role of a Client Onboarding Lead Analyst?',pl:'Jak rozumiesz tę rolę?',
+  a:`I see it as a senior, client- and business-facing role: gathering and assessing requirements, producing project artefacts like user stories, BRDs, functional requirements and UAT scenarios, managing milestones and actions day-to-day, supporting implementation and post-implementation, and managing risks and stakeholder relationships — with a high level of autonomy and acting as an SME. I'd love to hear from you how that splits between standard onboardings and larger change projects in practice.`,
+  tip:'Zakończ pytaniem zwrotnym. Tak wygląda rozmowa peer-to-peer.'},
+ {id:'q7',cat:'delivery',en:'Walk us through how you manage an implementation end-to-end, from requirements to post-implementation support.',pl:'Twoje podejście do wdrożenia end-to-end?',
+  a:`A good example is the APAC Form 8A process, or the IRM migration from MIG21 to CRIMS. I owned the analysis and delivery lifecycle end-to-end. I started by gathering and assessing requirements with Operations, Compliance and external partners, translating them into clear BRDs and functional specifications.
+
+Then I set milestones, tracked dependencies and partnered closely with Technology during the build. Before go-live I designed the UAT scenarios, coordinated and executed testing with stakeholders, and managed defects to resolution. Finally, I stayed involved post-implementation to ensure a smooth handover to BAU and resolve early-life queries.`,
+  tip:'Opowiadaj jedną konkretną historię, nie ogólny proces. Patrz zakładka STAR.'},
+ {id:'q8',cat:'delivery',en:'Tell me about a project you are particularly proud of.',pl:'Projekt, z którego jesteś dumny?',
+  a:`The APAC Form 8A initiative. A new Hong Kong restriction created a need for a process that didn't exist before. I analysed the business requirements and the impact on the operating model, documented them in a BRD and worked with Technology to shape the solution. I then prepared and executed UAT scenarios to validate it against business expectations and the financial-control requirements. What made it valuable was the mix: a brand-new process, a regulatory constraint, internal Multifonds data and statements from external custody and fund accounting parties.`,
+  tip:'Jeśli zapytają o rezultat: proces wdrożony i przetestowany. Nie wymyślaj oszczędności.'},
+ {id:'q9',cat:'delivery',en:'How do you gather and document business requirements?',pl:'Jak zbierasz i dokumentujesz wymagania?',
+  a:`I start with the business objective and the problem to solve. I identify stakeholders, review the current process and documentation, and clarify expected outcomes, business rules, data inputs, exceptions and control requirements. I document them in a structured way — BRD or user stories — and validate them with the business and Technology. I make sure every requirement is clear and testable, so it traces directly into UAT scenarios and acceptance criteria.`,
+  tip:'Dodaj przykład: Form 8A albo TA Payments.'},
+ {id:'q10',cat:'delivery',en:'How do you ensure quality during UAT?',pl:'Jak zapewniasz jakość UAT?',
+  a:`I map test scenarios to the agreed requirements and expected outcomes, including positive and negative cases, data variations, exceptions and end-to-end dependencies. During execution I record actual results, capture evidence, log defects with clear reproduction steps and work with Technology and users on retests. Before sign-off I confirm critical requirements are covered and any open issues are understood and risk-assessed.`,
+  tip:'Przygotuj JEDEN konkretny defekt, który znalazłeś w UAT (Form 8A / TA).'},
+ {id:'q11',cat:'delivery',en:'Tell me about a time you identified a risk or an issue.',pl:'Sytuacja, w której zidentyfikowałeś ryzyko?',
+  a:`During Form 8A, the key risk was making sure the new process actually addressed the Hong Kong restriction and met financial control expectations. I clarified requirements early, made sure I understood the data the process relied on, and validated the solution through targeted UAT scenarios — so we found any gaps before the business relied on it operationally.`,
+  tip:'Ogólna wersja jest słaba. Zastąp ją konkretnym problemem, który pamiętasz.'},
+ {id:'q12',cat:'people',en:'We juggle multiple onboardings with tight deadlines. How do you manage competing priorities and project risks?',pl:'Wiele projektów naraz i presja czasu?',
+  a:`Corporate Treasury at Goldman Sachs and Trustee/NAV at Citi taught me to work under strict market cut-offs. I clarify business and regulatory criticality, dependencies and the impact of delay, keep a clear milestone tracker, and identify dependencies early — often using SQL to check data readiness before UAT.
+
+If a blocker or timeline risk appears, I don't wait: I analyse workarounds, align with the relevant tech or ops teams and communicate transparently, presenting options rather than problems.`,
+  tip:'Podaj przykład kilku równoległych inicjatyw (np. TA i Form 8A w tym samym czasie), jeśli możesz go poprzeć faktami.'},
+ {id:'q13',cat:'people',en:'How do you manage conflicting stakeholder requirements?',pl:'Sprzeczne wymagania interesariuszy?',
+  a:`I first understand the reason behind each position and separate regulatory or control requirements from operational needs and preferences. I make the impact and trade-offs visible — process flows, data, documented requirements — and facilitate agreement on a solution that meets mandatory requirements while staying practical. If the decision is outside my remit or creates material risk, I document the options and escalate to the right decision-maker.`,
+  tip:'Nie przedstawiaj siebie jako kogoś, kto sam podejmuje decyzje właściciela procesu.'},
+ {id:'q14',cat:'self',en:'Can you share an example of a process improvement you drove?',pl:'Przykład usprawnienia procesu?',
+  a:`At Citi I received the Gold Award for automating a client-facing process, which cut manual processing time by 90% and reduced the risk around sensitive data. I also received the Gratitude Sapphire and Platinum awards for building know-how with the Trustee department, which reduced query volumes by 85%. Earlier, a stock reconciliation tool I introduced cut daily reconciliation time by 70%.
+
+In Custody Implementations I'd bring the same mindset — standardising onboarding checklists, reducing manual hand-offs and improving client turnaround times.`,
+  tip:'Konkretne liczby z CV. Bądź gotów wyjaśnić, czego dokładnie dotyczyła automatyzacja.'},
+ {id:'q15',cat:'tech',en:'How do you use SQL in your BA work?',pl:'Jak używasz SQL jako BA?',
+  a:`I use SQL to extract and analyse data to understand existing processes, validate assumptions and investigate questions — comparing data sets, finding patterns or dependencies, investigating exceptions and checking how data should flow through a process. It makes my requirements evidence-based and my conversations with Technology and Operations much more productive.`,
+  tip:'Przygotuj JEDEN realny przykład: jakie dane, jakie łączenie lub logika, jaki wniosek i jaka decyzja. Bez danych poufnych.'},
+ {id:'q16',cat:'tech',en:'What is your experience with Agile and the SDLC?',pl:'Doświadczenie z Agile i SDLC?',
+  a:`My experience covers the BA and testing activities across the lifecycle: requirements, documenting the expected solution, working with Technology during build, test scenarios, UAT execution, defect management and sign-off. I understand the value of iterative delivery and close business–Technology collaboration, and I adapt to the team's framework and governance.`,
+  tip:'Nie deklaruj narzędzi (np. Jira), jeśli nie używałeś ich w praktyce.'},
+ {id:'q17',cat:'self',en:'What does acting as an SME mean to you?',pl:'Co znaczy dla Ciebie bycie SME?',
+  a:`Being a reliable point of reference in a defined area: understanding the process, its purpose, data, controls, dependencies and known risks. Explaining complex topics clearly, challenging assumptions constructively — and knowing when a question needs another specialist. I'd expect to build that in onboarding as I learn the team's processes; today I'd say I'm that person for Trustee data flows and Form 8A.`,
+  tip:'SME nie znaczy, że wiesz wszystko i podejmujesz każdą decyzję.'},
+ {id:'q18',cat:'self',en:'What are your main strengths?',pl:'Twoje mocne strony?',
+  a:`Three. First, I combine operational understanding of custody and fund data with analytical skills, including SQL. Second, I translate complex requirements into structured documentation and testable outcomes. Third, I work effectively across Operations and Technology and stay involved through UAT and go-live, rather than treating the BRD as the end of my job.`},
+ {id:'q19',cat:'self',en:'What would you need to develop in this role?',pl:'Czego musiałbyś się nauczyć?',
+  a:`The specific onboarding operating model — products, client types, controls, systems and regulatory touchpoints. I'd map the end-to-end process, review procedures and past requirements, meet key SMEs and understand current issues and metrics. Having moved between reconciliations, NAV, derivatives, treasury and trustee, I'm confident I can build that knowledge quickly.`},
+ {id:'q20',cat:'self',en:'Why should we select you?',pl:'Dlaczego mamy wybrać Ciebie?',
+  a:`I bring operations experience across custody-adjacent areas, dedicated BA experience and hands-on delivery. I know what a badly configured client costs downstream, I understand Citi's controls and governance, and I work comfortably with data, business and Technology. I'm a self-starter — you won't need to hold my hand — and I'd bring a structured approach and real ownership to the team.`,
+  tip:'„You won't need to hold my hand” mocno trafia do peers, którzy chcą kogoś, kto ich odciąży.'},
+ {id:'q21',cat:'people',en:'How would you work with external clients during implementation?',pl:'Jak współpracujesz z klientem zewnętrznym podczas wdrożenia?',
+  a:`Clarity and expectation management. I'd confirm requirements in writing, agree a clear plan with milestones and owners, share progress and risks proactively, and translate technical or operational constraints into plain language for the client. I've worked with external custody and fund accounting providers and correspondent banks, so I'm used to resolving data discrepancies with external parties professionally and quickly.`,
+  tip:'Dodatkowe pytanie (nie było w przewodnikach). Prawdopodobne, bo ogłoszenie wymienia „external business partners”.'}
+];
+
+const TECH = [
+ {q:'Business requirement vs functional requirement?',a:'A business requirement explains WHAT the business needs and WHY. A functional requirement describes what the system/solution must DO to support it. I make sure both are clear, traceable and testable.'},
+ {q:'What should a good BRD contain?',a:'Business objective and scope, current-state context, stakeholders, business requirements, assumptions and constraints, process flows, data requirements, business rules, exceptions, dependencies, risks, and acceptance criteria / traceability to testing. The exact template follows Citi governance and the project.'},
+ {q:'How would you approach improving an onboarding process?',a:'Understand the end-to-end journey; map stakeholders and hand-offs; review procedures, controls, data and systems; use operational data to find bottlenecks, rework, exceptions and control gaps; validate with SMEs; define measurable outcomes; assess options; document requirements; agree how the change is tested and monitored after go-live.'},
+ {q:'UAT passed but a production issue appears after go-live. What do you do?',a:'Assess client, operational, regulatory and control impact; follow incident and escalation process; involve Technology and business owners; establish scope and reproducibility; identify affected data or transactions; support an approved workaround; document root cause and corrective action; retest; check whether test coverage or requirements need updating.'},
+ {q:'How do you ensure data quality across multiple systems or external parties?',a:'Clarify data ownership, source of truth, definitions, formats, transformation rules, control totals and reconciliation points. Use sample-based and exception analysis, SQL where useful, clear ownership of breaks. Example: Multifonds data vs external custody and fund accounting statements, mapped into Xceptor.'},
+ {q:'What is your understanding of KYC / AML in the onboarding context?',a:'High level: KYC = understanding and verifying who the client is and assessing risk; AML controls prevent and detect money laundering and financial crime. I would not present myself as a KYC/AML SME — I\'d want to understand how the team splits responsibility across data collection, due diligence, screening, approvals, periodic reviews and escalation, and how those controls are embedded in the onboarding workflow.',tip:'W Custody Implementations KYC zwykle robi osobny zespół. Odpowiedz ogólnie i uczciwie.'},
+ {q:'What are SSIs and why do they matter in onboarding?',a:'Standing Settlement Instructions — the client\'s standing details for where and how to settle (agent, account, BIC, place of settlement). Wrong SSIs = failed or late settlements, cash breaks, claims and reconciliation issues downstream — exactly what I\'ve seen from the receiving end.'},
+ {q:'Which SWIFT messages are relevant for a custody client?',a:'Securities settlement MT54x (instructions and confirmations, e.g. MT540–543 / MT544–547), statements MT535 (holdings), MT536/537 (transactions / pending statuses), corporate actions MT564/566, cash MT9xx statements; payments MT103/202 (from my Treasury work). The industry is moving to ISO 20022.',tip:'Jeśli nie pamiętasz numeru, opisz funkcję komunikatu. To w zupełności wystarczy.'}
+];
+
+const STAR = [
+ {id:'s1',title:'Form 8A: nowy proces regulacyjny APAC',use:'Wdrożenie E2E · projekt, z którego jesteś dumny · ryzyko',
+  S:'Nowe ograniczenie regulacyjne w Hongkongu wymagało procesu, którego wcześniej nie było.',
+  T:'Przeanalizować potrzeby biznesowe i przełożyć je na wymagania dla rozwiązania.',
+  A:'Analiza wymagań, BRD, współpraca z Technology, projekt i wykonanie scenariuszy UAT, walidacja oczekiwań zespołu i kontrolera finansowego. Dane: Multifonds oraz wyciągi external custody i fund accounting.',
+  R:'Wdrożony nowy proces, przetestowany względem uzgodnionych wymagań, z sign-offem.'},
+ {id:'s2',title:'TA / TA Payments: wdrożenie modułów',use:'BRD → UAT → sign-off · praca na danych custody',
+  S:'Inicjatywy dotyczące Transfer Agency i płatności TA.',
+  T:'Przełożyć potrzeby operacyjne na wymagania i zweryfikować wdrożenie.',
+  A:'BRD, scenariusze testowe i UAT hands-on. Praca na danych z Multifonds i wyciągach external custody / fund accounting.',
+  R:'Moduły wdrożone, testy zakończone. Dopisz, jaki problem biznesowy rozwiązano.'},
+ {id:'s3',title:'IRM: migracja MIG21 → CRIMS',use:'Migracja systemu · kontrole · compliance',
+  S:'Migracja procesu IRM do CRIMS.',
+  T:'Przeprowadzić migrację i zapewnić monitoring zgodności portfeli funduszy z regulacjami.',
+  A:'Odpowiedzialność za migrację end-to-end, projektowanie i wdrażanie reguł monitorujących w CRIMS.',
+  R:'Proces przeniesiony do CRIMS, reguły monitorujące działają. Przygotuj przykład typu reguły, który możesz bezpiecznie ujawnić.'},
+ {id:'s4',title:'Xceptor: mapowania external → internal',use:'Connectivity · data integrity · „downstream impact”',
+  S:'Dane z zewnętrznych dostawców (custody, fund accounting) musiały trafiać do systemów wewnętrznych bez rozjazdów.',
+  T:'Zaprojektować i utrzymywać mapowania plików w Xceptor.',
+  A:'Projekt mapowań, reguły transformacji, kontrola integralności i zgodności z rekoncyliacjami.',
+  R:'Spójne dane i dokładność rekoncyliacji. Dopisz przykład błędu w formacie pliku, który wyłapałeś.'},
+ {id:'s5',title:'Automatyzacja: SQL / Alteryx i nagrody Citi',use:'Usprawnienie procesów · „desire to improve processes”',
+  S:'Procesy manualne, czasochłonne i ryzykowne (Treasury GS, klient Citi, rekoncyliacje).',
+  T:'Ograniczyć pracę manualną i ryzyko.',
+  A:'Automatyzacje w Alteryx i SQL, narzędzie do Stock Reconciliation, baza know-how dla Trustee.',
+  R:'~3 h/dzień oszczędności (GS), −90% czasu procesu (Citi Gold Award), −70% czasu rekoncyliacji, −85% zapytań.'}
+];
+
+const ASK = [
+ {g:'Zakres pracy w zespole',q:'How is the workload divided among the Lead Analysts — does each person own a portfolio of clients end-to-end, or do you specialise by region, product or project phase?',star:true},
+ {g:'Zakres pracy w zespole',q:'From your day-to-day perspective, what is currently the biggest bottleneck in client implementations — aligning requirements with clients, internal system configuration, or coordinating sign-offs across operational teams?',star:true},
+ {g:'Zakres pracy w zespole',q:'What is the split between standard client/fund onboardings and larger strategic or regulatory change projects?',star:true},
+ {g:'Zakres pracy w zespole',q:'Which client segments, products and geographies are in scope for the team?'},
+ {g:'Zakres pracy w zespole',q:'Could you walk me through the end-to-end onboarding process this role would support?'},
+ {g:'Odpowiedzialność i seniority',q:'What does "Lead Analyst" mean in this team in practice — an individual contributor / SME role, or does it include people management?'},
+ {g:'Odpowiedzialność i seniority',q:'Would I own project plans, milestones and escalations myself, or do those sit with a project manager?'},
+ {g:'Odpowiedzialność i seniority',q:'How does collaboration look across locations — Warsaw, Olsztyn and the global Custody hubs or product teams?',star:true},
+ {g:'Technologia i delivery',q:'What are the main applications and data sources used across the onboarding process?'},
+ {g:'Technologia i delivery',q:'Which delivery methodology does the team use — Agile, Waterfall or hybrid — and what tools support requirements and defect management?'},
+ {g:'Sukces i zakończenie',q:'Since you both do this job every day, what makes someone really successful in this team during their first few months?',star:true},
+ {g:'Sukces i zakończenie',q:'What would you expect a new Lead Analyst to achieve in the first 3 to 6 months?'},
+ {g:'Sukces i zakończenie',q:'What are the next steps in the recruitment process?'}
+];
+
+const CHECK = [
+ 'Przećwicz „Tell me about yourself”: maksymalnie 90 sekund, na głos.',
+ 'Przećwicz historie STAR: Form 8A, TA / TA Payments, IRM / CRIMS, Xceptor, automatyzacja.',
+ 'Przygotuj jeden konkretny przykład konfliktu priorytetów lub trudnego interesariusza.',
+ 'Przygotuj jeden przykład defektu wykrytego w UAT i sposobu jego obsługi.',
+ 'Przypomnij sobie konkretne użycie SQL: dane, logika, wniosek biznesowy (bez danych poufnych).',
+ 'Odśwież słowniczek Custody: SSI, static data, MT54x/MT535, connectivity, tax setup.',
+ 'Ustal uczciwą granicę wiedzy o KYC/AML i formalnym zarządzaniu ludźmi.',
+ 'Wybierz 4–6 pytań do zadania (zakładka „Moje pytania”).',
+ 'Nastawienie peer-to-peer: otwarty, konkretny, partnerski, „self-starter”.',
+ 'Pytanie o lokalizacje zadaj jako naturalne pytanie o strukturę zespołu.',
+ 'Sprawdź Teams/kamerę/mikrofon i przygotuj wodę. Zaloguj się 5 minut wcześniej.'
+];
+
+// ---------- state ----------
+let rating = LS.get('rating', {});      // id -> again|ok|known
+let notes  = LS.get('notes', {});
+let asked  = LS.get('ask', ASK.map(a=>!!a.star));
+let checks = LS.get('checks', {});
+
+// ---------- tabs ----------
+const tabs = document.getElementById('tabs');
+function showTab(t){
+  tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.t===t));
+  document.querySelectorAll('section.panel').forEach(p=>p.classList.toggle('on', p.id==='p-'+t));
+  LS.set('tab', t); window.scrollTo({top:0});
+}
+tabs.addEventListener('click', e=>{ if(e.target.dataset.t) showTab(e.target.dataset.t); });
+showTab(LS.get('tab','start'));
+
+// ---------- theme ----------
+const root = document.documentElement;
+const savedTheme = LS.get('theme', null); if(savedTheme) root.dataset.theme = savedTheme;
+document.getElementById('themeBtn').onclick = ()=>{
+  const dark = root.dataset.theme ? root.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark'; LS.set('theme', root.dataset.theme);
+};
+
+// ---------- status pill ----------
+const STATUS = {again:['Do powtórki','bad'], ok:['Prawie','warn'], known:['Umiem','ok']};
+function statusHtml(id){ const r = rating[id]; if(!r) return '<span class="status pill">Nowe</span>'; return `<span class="status pill ${STATUS[r][1]}">${STATUS[r][0]}</span>`; }
+
+// ---------- questions list ----------
+let qFilter = 'all';
+function renderFilters(el, current, onPick, extra){
+  const opts = [['all','Wszystkie'], ...Object.entries(CATS), ...(extra||[])];
+  el.innerHTML = opts.map(([k,v])=>`<button data-k="${k}" class="${k===current?'on':''}">${v}</button>`).join('');
+  el.onclick = e=>{ if(e.target.dataset.k){ onPick(e.target.dataset.k); } };
+}
+function renderQuestions(){
+  renderFilters(document.getElementById('qFilters'), qFilter, k=>{qFilter=k;renderQuestions();}, [['again','Do powtórki']]);
+  const list = Q.filter(q=> qFilter==='all' || q.cat===qFilter || (qFilter==='again' && rating[q.id]==='again'));
+  document.getElementById('qList').innerHTML = list.map(q=>`
+    <div class="card q" data-id="${q.id}">
+      <div class="qhead"><div class="qnum">${Q.indexOf(q)+1}.</div>
+        <div style="flex:1"><div class="qtitle">${esc(q.en)}</div><div class="qpl">${esc(q.pl)} · <span class="pill">${CATS[q.cat]}</span></div></div>
+        ${statusHtml(q.id)}
+      </div>
+      <div class="body">
+        <div class="answer">${md(q.a)}</div>
+        ${q.tip?`<div class="tip"><b>Wskazówka:</b> ${esc(q.tip)}</div>`:''}
+        <div class="row" style="margin-top:10px">
+          <button class="btn bad small" data-r="again">Do powtórki</button>
+          <button class="btn small" data-r="ok">Prawie</button>
+          <button class="btn ok small" data-r="known">Umiem ✓</button>
+        </div>
+      </div>
+    </div>`).join('') || '<div class="card muted">Brak pytań w tym filtrze. 🎉</div>';
+}
+document.getElementById('qList').addEventListener('click', e=>{
+  const card = e.target.closest('.q'); if(!card) return;
+  if(e.target.dataset.r){ rating[card.dataset.id]=e.target.dataset.r; LS.set('rating',rating); updateProgress();
+    const open = card.classList.contains('open'); renderQuestions();
+    if(open){ const c=document.querySelector(`.q[data-id="${card.dataset.id}"]`); c && c.classList.add('open'); } return; }
+  card.classList.toggle('open');
+});
+document.getElementById('expandAll').onclick = ()=>document.querySelectorAll('#qList .q').forEach(c=>c.classList.add('open'));
+document.getElementById('collapseAll').onclick = ()=>document.querySelectorAll('#qList .q').forEach(c=>c.classList.remove('open'));
+
+// ---------- trainer ----------
+let trFilter = 'all', cur = null, timer = null, secs = 0, lastId = null;
+const trQ = document.getElementById('trQ'), trTimer = document.getElementById('trTimer');
+function renderTrFilters(){ renderFilters(document.getElementById('trainerFilters'), trFilter, k=>{trFilter=k;renderTrFilters();}, [['notknown','Jeszcze nie umiem']]); }
+function pool(){ return Q.filter(q=> trFilter==='all' || q.cat===trFilter || (trFilter==='notknown' && rating[q.id]!=='known')); }
+function pick(){
+  const p = pool(); if(!p.length){ trQ.textContent='Wszystko w tym filtrze opanowane! 🎉'; return null; }
+  const w = p.map(q=> ({again:5, ok:3, known:1}[rating[q.id]] || 4) * (q.id===lastId && p.length>1 ? 0 : 1));
+  let r = Math.random()*w.reduce((a,b)=>a+b,0);
+  for(let i=0;i<p.length;i++){ r-=w[i]; if(r<=0) return p[i]; } return p[p.length-1];
+}
+function stopTimer(){ clearInterval(timer); timer=null; }
+function fmt(s){ return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+document.getElementById('trNext').onclick = ()=>{
+  stopTimer(); secs=0; trTimer.textContent='0:00'; trTimer.classList.remove('over');
+  cur = pick(); if(!cur) return; lastId = cur.id;
+  trQ.textContent = cur.en; document.getElementById('trQpl').textContent = cur.pl;
+  document.getElementById('trCat').textContent = CATS[cur.cat];
+  document.getElementById('trAnswer').style.display='none';
+  document.getElementById('trRate').style.display='none';
+  document.getElementById('trNotes').value = notes[cur.id]||'';
+  document.getElementById('trStart').disabled=false; document.getElementById('trStart').textContent='▶ Start timera';
+  document.getElementById('trReveal').disabled=false;
+  document.getElementById('trCount').textContent = `Pula: ${pool().length} pytań`;
+};
+document.getElementById('trStart').onclick = e=>{
+  if(timer){ stopTimer(); e.target.textContent='▶ Wznów'; return; }
+  e.target.textContent='⏸ Pauza';
+  timer = setInterval(()=>{ secs++; trTimer.textContent=fmt(secs); trTimer.classList.toggle('over', secs>90); },1000);
+};
+document.getElementById('trReveal').onclick = ()=>{
+  if(!cur) return; stopTimer(); document.getElementById('trStart').textContent='▶ Start timera';
+  const a = document.getElementById('trAnswer');
+  a.innerHTML = `<div class="answer">${md(cur.a)}</div>${cur.tip?`<div class="tip"><b>Wskazówka:</b> ${esc(cur.tip)}</div>`:''}`;
+  a.style.display='block'; document.getElementById('trRate').style.display='flex';
+};
+document.getElementById('trRate').onclick = e=>{
+  if(!e.target.dataset.r || !cur) return;
+  rating[cur.id]=e.target.dataset.r; LS.set('rating',rating); updateProgress(); renderQuestions();
+  document.getElementById('trNext').click();
+};
+document.getElementById('trNotes').oninput = e=>{ if(cur){ notes[cur.id]=e.target.value; LS.set('notes',notes);} };
+document.getElementById('resetProg').onclick = ()=>{ if(confirm('Wyzerować wszystkie oceny?')){ rating={}; LS.set('rating',rating); updateProgress(); renderQuestions(); } };
+
+function updateProgress(){
+  const known = Q.filter(q=>rating[q.id]==='known').length, ok = Q.filter(q=>rating[q.id]==='ok').length, again = Q.filter(q=>rating[q.id]==='again').length;
+  const pct = Math.round(known/Q.length*100);
+  document.getElementById('progBar').style.width = pct+'%';
+  document.getElementById('progTxt').textContent = `Umiem: ${known} · Prawie: ${ok} · Do powtórki: ${again} · Nowe: ${Q.length-known-ok-again} (z ${Q.length})`;
+  document.getElementById('progressPill').textContent = pct+'% opanowane';
+}
+
+// ---------- STAR ----------
+document.getElementById('starList').innerHTML = STAR.map(s=>`
+  <div class="card"><h3>${esc(s.title)}</h3><div class="small muted" style="margin-bottom:8px">Użyj do: ${esc(s.use)}</div>
+  <div class="star"><b>Situation</b><div>${esc(s.S)}</div><b>Task</b><div>${esc(s.T)}</div><b>Action</b><div>${esc(s.A)}</div><b>Result</b><div>${esc(s.R)}</div></div>
+  <textarea data-star="${s.id}" style="margin-top:10px;min-height:70px" placeholder="Moje szczegóły: konkretna decyzja, problem, wynik…">${esc(notes[s.id]||'')}</textarea></div>`).join('');
+document.getElementById('starList').addEventListener('input', e=>{ const id=e.target.dataset.star; if(id){ notes[id]=e.target.value; LS.set('notes',notes);} });
+
+// ---------- ASK ----------
+function renderAsk(){
+  let html='', g='';
+  ASK.forEach((a,i)=>{ if(a.g!==g){ g=a.g; html+=`<h3 style="margin-top:14px">${esc(g)}</h3>`; }
+    html+=`<label class="check ${asked[i]?'done-sel':''}"><input type="checkbox" data-i="${i}" ${asked[i]?'checked':''}><span>${esc(a.q)} ${a.star?'<span class="pill">polecane</span>':''}</span></label>`; });
+  document.getElementById('askList').innerHTML = html;
+  const chosen = ASK.filter((a,i)=>asked[i]);
+  document.getElementById('askCount').textContent = chosen.length;
+  document.getElementById('askChosen').innerHTML = chosen.map(a=>`<li style="margin:6px 0">${esc(a.q)}</li>`).join('') || '<li class="muted">Nic nie wybrano</li>';
+}
+document.getElementById('askList').addEventListener('change', e=>{ const i=e.target.dataset.i; if(i!==undefined){ asked[i]=e.target.checked; LS.set('ask',asked); renderAsk(); } });
+
+// ---------- TECH ----------
+document.getElementById('techList').innerHTML = TECH.map((t,i)=>`
+  <div class="card q"><div class="qhead"><div class="qnum">T${i+1}</div><div class="qtitle" style="flex:1">${esc(t.q)}</div></div>
+  <div class="body"><div class="answer">${esc(t.a)}</div>${t.tip?`<div class="tip"><b>Wskazówka:</b> ${esc(t.tip)}</div>`:''}</div></div>`).join('');
+document.getElementById('techList').addEventListener('click', e=>{ const c=e.target.closest('.q'); c && c.classList.toggle('open'); });
+
+// ---------- CHECKLIST ----------
+function renderChecks(){
+  document.getElementById('checkList').innerHTML = CHECK.map((c,i)=>`<label class="check ${checks[i]?'done':''}"><input type="checkbox" data-c="${i}" ${checks[i]?'checked':''}><span>${esc(c)}</span></label>`).join('');
+}
+document.getElementById('checkList').addEventListener('change', e=>{ const i=e.target.dataset.c; if(i!==undefined){ checks[i]=e.target.checked; LS.set('checks',checks); renderChecks(); } });
+
+// ---------- init ----------
+renderQuestions(); renderTrFilters(); renderAsk(); renderChecks(); updateProgress();
+document.addEventListener('keydown', e=>{
+  if(!document.getElementById('p-trainer').classList.contains('on') || e.target.tagName==='TEXTAREA') return;
+  if(e.key==='n') document.getElementById('trNext').click();
+  if(e.key===' '){ e.preventDefault(); document.getElementById('trStart').click(); }
+  if(e.key==='r') document.getElementById('trReveal').click();
+});
+</script>
+</body>
+</html>
