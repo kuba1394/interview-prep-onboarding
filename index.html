@@ -900,6 +900,8 @@ const STRENGTHS = [
   p:`A client automation that cut a manual process by 90%, which won the Citi Gold Award. BAU automations at Goldman Sachs that saved about three hours of processing a day.`},
  {t:'Motivated by complexity', d:`Difficult, messy problems give me energy. I'm at my best when something is new, complex or has no ready answer, and I have to figure it out and prove I can deliver.`,
   p:`I independently led the new Hong Kong regulatory process, Form 8A, from requirements to UAT sign-off. I owned the IRM migration from MIG21 to CRIMS, including the compliance monitoring rules.`},
+ {t:'Adaptable and a fast learner', d:`I adapt very quickly. I don't treat anything as out of reach: if I don't know something yet, I dig in, learn it, think it through and work it out. You can put me on something completely new and I'll find my way in it.`,
+  p:`On the IRM migration to CRIMS I didn't know how compliance rules are coded in the application. Nobody walked me through it, so I studied many existing rules, worked out the logic myself, and went on to design and build the monitoring rules. I've also moved across reconciliations, NAV, fund trade, derivatives settlement, treasury and Trustee, and got up to speed each time.`},
  {t:'Driven and hard-working', d:`I'm highly motivated and I take ownership. If something is mine, I see it through to the end.`,
   p:`Ten-plus Alteryx, SQL and Tableau projects owned end-to-end at Goldman Sachs. Best in Class Execution at Goldman Sachs, and a Best Performer award at Citi.`},
  {t:'Prioritisation', d:`I can juggle several initiatives alongside BAU without losing control. I prioritise by hard deadlines and by what is blocking other people, flag risks early, and talk to stakeholders before something slips, not after.`,
@@ -916,7 +918,7 @@ const STR_PRO = [
  'Financial Market Broker licence, Alteryx Designer Core and Tableau certified, English C2.'
 ];
 const STR_PITCH = Q.find(q=>q.id==='q18').a;
-const STR_PHRASES = ['I enjoy getting to the bottom of things.', 'I tend to spot the detail that doesn\'t fit.', 'I like breaking a big problem into smaller, manageable pieces.', 'Complexity motivates me rather than slowing me down.', 'When I own something, I see it through to the end.', 'I\'d rather raise a risk early than explain a delay late.'];
+const STR_PHRASES = ['I enjoy getting to the bottom of things.', 'I tend to spot the detail that doesn\'t fit.', 'I like breaking a big problem into smaller, manageable pieces.', 'Complexity motivates me rather than slowing me down.', 'If I don\'t know something yet, I\'ll figure it out.', 'Put me on something new and I\'ll find my way in it.','When I own something, I see it through to the end.', 'I\'d rather raise a risk early than explain a delay late.'];
 document.getElementById('strList').innerHTML = STRENGTHS.map((s,i)=>`
   <div class="card"><h3><span class="muted" style="font-variant-numeric:tabular-nums;margin-right:10px">${i+1}.</span>${esc(s.t)}</h3>
   <p style="max-width:68ch">${esc(s.d)}</p><p class="small muted" style="max-width:68ch"><b>Proof:</b> ${esc(s.p)}</p></div>`).join('');
