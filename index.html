@@ -48,6 +48,13 @@ h1{font-family:var(--serif);font-weight:400;font-size:2.25rem;line-height:1.1;le
 .countdown{font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .theme-t{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;width:36px;height:36px;cursor:pointer;font:inherit;font-size:1rem}
 
+/* stage switch */
+.stage{display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;padding:3px;margin-top:12px;gap:2px}
+.stage button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.875rem;font-weight:500;padding:6px 14px;border-radius:999px;cursor:pointer;touch-action:manipulation}
+.stage button:hover{color:var(--ink)}
+.stage button.on{background:var(--ink);color:var(--bg)}
+nav.tabs button[hidden]{display:none}
+
 /* tabs: underline style */
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:0 4px;border-bottom:1px solid var(--line);margin-bottom:32px;scrollbar-width:none}
 nav.tabs::-webkit-scrollbar{display:none}
@@ -148,7 +155,11 @@ button,summary,label{-webkit-tap-highlight-color:transparent}
 <header class="top">
   <div>
     <h1>Client Onboarding Lead Analyst: przygotowanie</h1>
-    <div class="sub">Custody Implementations · Etap 1: Peer &amp; Technical Fit · 45 min · VP Lead Analysts (Warszawa &amp; Olsztyn)</div>
+    <div class="sub" id="subTxt">Custody Implementations · Etap 1: Peer &amp; Technical Fit · 45 min · VP Lead Analysts (Warszawa &amp; Olsztyn)</div>
+    <div class="stage" id="stageSw" role="group" aria-label="Etap rekrutacji">
+      <button data-s="1">Etap 1 · zespół</button>
+      <button data-s="2">Etap 2 · Director</button>
+    </div>
   </div>
   <div class="row">
     <span class="countdown" id="progressPill" aria-live="polite">0% opanowane</span>
@@ -157,17 +168,18 @@ button,summary,label{-webkit-tap-highlight-color:transparent}
 </header>
 
 <nav class="tabs" id="tabs" role="tablist" aria-label="Sekcje">
-  <button data-t="start" class="on">Start</button>
-  <button data-t="job">Stanowisko</button>
-  <button data-t="trainer">Trening</button>
-  <button data-t="listen">Słuchaj</button>
-  <button data-t="questions">Pytania i odpowiedzi</button>
-  <button data-t="star">STAR stories</button>
-  <button data-t="strengths">Mocne strony</button>
-  <button data-t="ask">Moje pytania</button>
-  <button data-t="tech">Techniczne</button>
-  <button data-t="checklist">Checklista</button>
-  <button data-t="cheat">Ściąga</button>
+  <button data-t="start" data-st="1" class="on">Start</button>
+  <button data-t="brief2" data-st="2">Etap 2: strategia</button>
+  <button data-t="job" data-st="1">Stanowisko</button>
+  <button data-t="trainer" data-st="12">Trening</button>
+  <button data-t="listen" data-st="12">Słuchaj</button>
+  <button data-t="questions" data-st="12">Pytania i odpowiedzi</button>
+  <button data-t="star" data-st="12">STAR stories</button>
+  <button data-t="strengths" data-st="12">Mocne strony</button>
+  <button data-t="ask" data-st="12">Moje pytania</button>
+  <button data-t="tech" data-st="1">Techniczne</button>
+  <button data-t="checklist" data-st="12">Checklista</button>
+  <button data-t="cheat" data-st="1">Ściąga</button>
 </nav>
 
 <main id="main">
@@ -223,6 +235,85 @@ button,summary,label{-webkit-tap-highlight-color:transparent}
     <div class="kw">
       <span>Downstream impact</span><span>SSIs</span><span>Static data</span><span>Account structure</span><span>SWIFT (MT/ISO)</span><span>Xceptor mappings</span><span>Multifonds</span><span>Custody statements</span><span>Reconciliation breaks</span><span>BRD</span><span>User Stories</span><span>UAT scenarios</span><span>Defect management</span><span>Go-live / BAU handover</span><span>Post-implementation support</span><span>Milestones &amp; dependencies</span><span>Escalation</span><span>Self-starter</span><span>SQL data validation</span><span>Transfer Agency</span>
     </div>
+  </div>
+</section>
+
+<!-- STAGE 2 BRIEF -->
+<section class="panel" id="p-brief2">
+  <div class="card">
+    <h2>Etap 2: rozmowa z Director (hiring manager)</h2>
+    <p>Etap 1 był o tym, <b>jakim jesteś człowiekiem i jak pracujesz</b>, a nie o osiągnięciach. Director zdecyduje, czy chce Cię w zespole, o który bardzo dba. Zespół opisał ją jako managerkę, która mocno walczy o swoich ludzi. Spodziewaj się ciepłej, ale konkretnej rozmowy i odpowiadaj tak samo: szczerze, z przykładami, bez korporacyjnych ogólników.</p>
+    <p>Najpewniej sprawdzi cztery rzeczy:</p>
+    <div class="msg">1. <b>Czy można Ci zaufać</b> i dać samodzielność: ownership, decyzje bez decydenta, brak „prowadzenia za rękę”.</div>
+    <div class="msg">2. <b>Czy pasujesz do zespołu</b>, w którym ludzie są po 5–6 lat i sobie ufają.</div>
+    <div class="msg">3. <b>Motywację i perspektywę</b>: dlaczego ta rola i czy zostaniesz na dłużej.</div>
+    <div class="msg">4. <b>PM + BA w praktyce</b>: prowadzenie projektów, standaryzacja i niestandardowe wymagania klientów.</div>
+  </div>
+
+  <div class="card">
+    <h2>Co wiemy o zespole po etapie 1</h2>
+    <div class="msg"><span>Zespół prowadzi projekty dla client onboardingu w <b>5 global windows</b>. Cel: ujednolicenie podejścia między nimi i usprawnianie procesów.</span></div>
+    <div class="msg"><span>Rola to <b>połączenie project managera i business analityka</b>, z dużym naciskiem na samodzielność.</span></div>
+    <div class="msg"><span>Przykładowe projekty: <b>migracja bazy danych SSI</b> (nie udało się jej dostarczyć w tym roku, nowy termin to przyszły rok) i obsługa klienta z <b>niestandardowym (bespoke) procesem</b>, obsługiwanego przez global window w Nowym Jorku. Padały też tematy SSI i FATCA.</span></div>
+    <div class="msg"><span>Ludzie pracują tu po <b>5–6 lat</b> i mówią, że wciąż codziennie uczą się czegoś nowego.</span></div>
+    <div class="msg"><span>W etapie 1 pytali: czy pracujesz indywidualnie, czy umiesz podejmować decyzje, gdy nie ma osoby decyzyjnej, jakie prowadziłeś projekty i jakie masz podejście do pracy.</span></div>
+  </div>
+
+  <div class="card">
+    <div class="grid2">
+      <div>
+        <h3>Graj tym</h3>
+        <p><b>Samodzielność z dowodem.</b> CRIMS: sam rozpracowałeś kodowanie reguł na podstawie wielu przykładów. Form 8A: proces od zera.</p>
+        <p><b>Standaryzacja to Twój typ problemu.</b> Struktura, dane, spostrzegawczość: widzisz, czym regiony naprawdę się różnią i dlaczego.</p>
+        <p><b>Perspektywa downstream.</b> Wiesz z Trustee, ile kosztuje błędny setup, np. złe SSI.</p>
+        <p><b>Długofalowość.</b> Chcesz rosnąć w tym zespole latami, tak jak oni.</p>
+      </div>
+      <div>
+        <h3>Uważaj na to</h3>
+        <p><b>Nie oceniaj opóźnionej migracji SSI.</b> Pytaj z ciekawością, co było trudne i czego się nauczyli.</p>
+        <p><b>Bez przesadnych komplementów.</b> Jedno naturalne zdanie, że zespół dobrze o niej mówi, w zupełności wystarczy.</p>
+        <p><b>Dyskrecja.</b> Nie powtarzaj nazw klientów ani szczegółów usłyszanych od zespołu, jeśli nie trzeba.</p>
+        <p><b>Nie udawaj eksperta</b> od onboardingu, FATCA czy SSI. Pokaż, jak szybko się uczysz.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Plan rozmowy (orientacyjny)</h2>
+    <div class="timeline">
+      <div class="tl"><div class="t">0–5</div><div>Small talk, Twoje wrażenia po rozmowie z zespołem</div></div>
+      <div class="tl"><div class="t">5–15</div><div>Ty, motywacja, dlaczego ten zespół i dlaczego zmiana wewnętrzna</div></div>
+      <div class="tl"><div class="t">15–35</div><div>Samodzielność, decyzje, projekty, standaryzacja vs bespoke, współpraca z managerem</div></div>
+      <div class="tl"><div class="t">35–45</div><div>Twoje pytania, termin przejścia, kolejne kroki</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Słowniczek etapu 2</h2>
+    <table class="small">
+      <tr><td><b>Global window</b></td><td>Z rozmowy: regionalne „okno” obsługi onboardingu klientów (np. New York). Na rozmowie dopytaj, jak dokładnie dzielą pracę między 5 okien.</td></tr>
+      <tr><td><b>Standardisation / TOM</b></td><td>Target Operating Model: docelowy, wspólny sposób działania. Standaryzacja to wspólny rdzeń procesu plus udokumentowane warianty tam, gdzie są uzasadnione (lokalne regulacje, rynek, umowa z klientem).</td></tr>
+      <tr><td><b>Bespoke process</b></td><td>Niestandardowy proces dla konkretnego klienta. Ryzyko: wyjątek, który zna tylko jedna osoba. Musi być udokumentowany, przetestowany i widoczny dla zespołów downstream.</td></tr>
+      <tr><td><b>SSI database migration</b></td><td>Przeniesienie bazy instrukcji rozliczeniowych do nowego systemu. Kluczowe: jakość danych, mapowanie pól, uzgodnienie danych po migracji ze źródłem (reconciliation), cutover i plan wycofania.</td></tr>
+      <tr><td><b>FATCA</b></td><td>Amerykańskie przepisy podatkowe: banki identyfikują i raportują rachunki osób i podmiotów z USA. W onboardingu to klasyfikacja klienta i dokumentacja (np. formularze W-8/W-9).</td></tr>
+      <tr><td><b>CSDR</b></td><td>Unijne przepisy o rozliczeniach (settlement discipline): kary za nierozliczone transakcje. Jeden z powodów, dla których poprawne SSI są tak ważne.</td></tr>
+      <tr><td><b>RAID log</b></td><td>Rejestr ryzyk (Risks), założeń (Assumptions), problemów (Issues) i zależności (Dependencies) projektu.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>5 komunikatów, które mają zostać po rozmowie</h2>
+    <div class="msg">1. You can trust me with ownership. I don't need hand-holding.</div>
+    <div class="msg">2. I make decisions based on facts, and when it's not my call, I escalate with options.</div>
+    <div class="msg">3. Standardising across five windows is exactly the kind of complex problem I enjoy.</div>
+    <div class="msg">4. I know the downstream cost of a bad setup, because I've lived on the receiving end.</div>
+    <div class="msg">5. I'm here for the long term. I want to grow in this team.</div>
+  </div>
+
+  <div class="card">
+    <h2>Zakończenie rozmowy</h2>
+    <div class="answer">Thank you for your time. Talking to the team and to you has made me even more interested. I like the mix of project management and analysis, the challenge of bringing five global windows onto a consistent way of working, and, honestly, the way the team talks about working here. I'm confident I can take ownership quickly and be someone you can rely on. Is there anything in my background you'd like me to clarify, or anything that gives you hesitation?</div>
+    <p class="tip">Potem zapytaj o kolejne kroki i termin. Przy przejściu wewnętrznym może paść pytanie o datę przejścia i przekazanie obowiązków w obecnym zespole, więc miej gotową odpowiedź.</p>
   </div>
 </section>
 
@@ -340,7 +431,7 @@ button,summary,label{-webkit-tap-highlight-color:transparent}
 <section class="panel" id="p-trainer">
   <div class="card">
     <h2>Tryb treningu</h2>
-    <p class="muted small">Losuje pytanie. Odpowiedz <b>na głos</b> przed odsłonięciem wzoru (cel: 60–90 s). Potem oceń się. Pytania oznaczone „Do powtórki” wracają częściej. Domyślnie losuje z <b>Top 7</b> (najbardziej prawdopodobne). Kliknij „Wszystkie”, żeby ćwiczyć wszystkie 21.</p>
+    <p class="muted small">Losuje pytanie. Odpowiedz <b>na głos</b> przed odsłonięciem wzoru (cel: 60–90 s). Potem oceń się. Pytania oznaczone „Do powtórki” wracają częściej. Domyślnie losuje z <b>Top 7</b> (najbardziej prawdopodobne). Kliknij „Wszystkie”, żeby ćwiczyć wszystkie pytania z wybranego etapu.</p>
     <div class="filters" id="trainerFilters"></div>
     <div class="row" style="justify-content:space-between;margin:6px 0 4px">
       <span class="small muted" id="trCat">—</span>
@@ -411,7 +502,7 @@ button,summary,label{-webkit-tap-highlight-color:transparent}
   <div class="card">
     <h2>Pytania i sugerowane odpowiedzi</h2>
     <p class="muted small">Kliknij pytanie, żeby rozwinąć odpowiedź. Ucz się <b>faktów i struktury</b>, nie słowo w słowo. Pytania oznaczone „Top 7” to <b>najbardziej prawdopodobne</b>, czyli najbardziej prawdopodobne na tej rozmowie. Zacznij od nich.</p>
-    <div class="note small" id="topInfo" style="display:none"><b>Top 7 w kolejności przygotowania.</b> To rozmowa z peers z Custody Implementations, więc najpewniej padną: przedstawienie się, przełożenie Twojego doświadczenia na ich pracę, praktyka onboardingu, prowadzenie wdrożenia end-to-end, priorytety, usprawnienia i pytanie o lukę domenową. Jeśli masz mało czasu, opanuj najpierw te 7 pytań, potem historie STAR.</div>
+    <div class="note small" id="topInfo" style="display:none"></div>
     <div class="filters" id="qFilters"></div>
     <div class="row" style="margin-bottom:10px">
       <button class="btn small" id="expandAll">Rozwiń wszystkie</button>
@@ -561,7 +652,7 @@ const CATS = {
   self:'Mocne strony / SME',
   tech:'Techniczne'
 };
-const Q = [
+const Q1 = [
  {id:'q1',cat:'intro',en:'Tell us about yourself — and why Custody Implementations / Client Onboarding?',pl:'Opowiedz o sobie i dlaczego ta rola?',
   a:`I have around 10 years of experience in Investment Banking Operations and change, with a significant part of my career at Citi — currently as a Senior Business Analyst in the Trustee area — and supervisory and analytical roles at Goldman Sachs. I'm a natural problem-solver: I think in a very structured way, I tend to spot the details others miss, and complex problems motivate me rather than slow me down. That's what lets me bridge Operations, Technology and external stakeholders to deliver operational and regulatory change: authoring BRDs, designing UAT scenarios and driving process automation.
 
@@ -654,6 +745,135 @@ On top of that I'm hard-working and good at prioritising. I usually run several 
  {id:'q21',cat:'people',en:'How would you work with external clients during implementation?',pl:'Jak współpracujesz z klientem zewnętrznym podczas wdrożenia?',
   a:`Clarity and expectation management. I'd confirm requirements in writing, agree a clear plan with milestones and owners, share progress and risks proactively, and translate technical or operational constraints into plain language for the client. I've worked with external custody and fund accounting providers and correspondent banks, so I'm used to resolving data discrepancies with external parties professionally and quickly.`,
   tip:'Dodatkowe pytanie (nie było w przewodnikach). Prawdopodobne, bo ogłoszenie wymienia „external business partners”.'}
+];
+
+// ---------- stage 2: Director ----------
+Object.assign(CATS, {indep:'Samodzielność i decyzje', pm:'Projekty i standaryzacja', mgr:'Współpraca z managerem'});
+const Q2 = [
+ {id:'d1',cat:'intro',en:'Tell me about yourself, and why this team?',pl:'Opowiedz o sobie i dlaczego ten zespół? (wersja na etap 2)',
+  a:`I have about ten years in Investment Banking Operations and change, most of it at Citi. Today I'm a Senior Business Analyst in Trustee, and before that I worked in settlements and treasury at Goldman Sachs. I'm a natural problem-solver: I think in a structured way, I spot the details others miss, and complex problems motivate me rather than slow me down.
+
+In my current role I own change initiatives end-to-end, from requirements and BRDs through UAT and sign-off. Two examples are the Form 8A process for Hong Kong and the IRM migration to CRIMS.
+
+What attracted me to this team, especially after talking to your team, is the mix of project management and business analysis, and the work of bringing five global windows onto one consistent way of working. That's exactly the kind of problem I enjoy: understanding why each region does things differently, standardising what can be standardised, and handling well the cases that genuinely need to be different. And I liked hearing that people have been here for years and still learn something new every day. That's what I'm looking for.`,
+  tip:'Nowa wersja: nawiązuje do tego, czego dowiedziałeś się w etapie 1. 60–90 sekund.'},
+ {id:'d2',cat:'intro',en:'How did you find the conversation with the team? What did you take away?',pl:'Jak oceniasz rozmowę z zespołem? Co wyniosłeś?',
+  a:`Honestly, it confirmed my interest. Three things stood out. First, the role is a real mix of project management and analysis, with a lot of ownership, which is how I like to work. Second, the focus on standardising and improving onboarding across the five global windows. And third, that there's always a balance between the standard process and clients who need something bespoke, which I find a really interesting problem.
+
+And the way they talked about working here, people staying five or six years and still learning, says a lot about the team.`,
+  tip:'Konkretnie, bez nazw klientów. Jedno zdanie o atmosferze wystarczy.'},
+ {id:'d3',cat:'intro',en:'Why do you want to move from your current team?',pl:'Dlaczego chcesz zmienić obecny zespół?',
+  a:`I've learned a lot in Trustee and I'm proud of what I've delivered there. But I'm ready for a broader scope: global, cross-regional projects and work that's closer to the client. In Trustee I see the end of the chain. I've seen many times how an issue at setup turns into a break or an exception months later. I'd like to move upstream, to where that setup actually happens, and help get it right from day one.
+
+And because it's an internal move, I already know Citi's controls, governance and how Operations and Technology work together, so I can be productive quickly.`,
+  tip:'Pozytywnie, bez narzekania. Bądź gotów odpowiedzieć, czy Twój obecny manager wie o rekrutacji.'},
+ {id:'d4',cat:'indep',en:'How do you make decisions when there is no clear decision-maker?',pl:'Jak podejmujesz decyzje, gdy nie ma osoby decyzyjnej?',
+  a:`First I look at what kind of decision it is. If it's within my area, like how to structure the requirements, how to sequence the work or which test cases matter, I make it myself, and I base it on facts: the data, the procedure, what the regulation or the client agreement actually says. I don't wait for permission on things I'm expected to own.
+
+If it's bigger, because it affects the client, the risk or another team's process, I still don't let it stall. I prepare the options with their impact, recommend one, and take it to the person closest to owning it, with a date. If nobody owns it, I say so openly, because a decision without an owner is a risk in itself.
+
+And whatever we decide, I write it down: what, why and who agreed. On Form 8A there was no existing process, so many decisions were mine to shape. I made them, documented the reasoning and validated them with Operations and financial control before sign-off.`,
+  tip:'Kluczowe pytanie, zadali je już w etapie 1. Struktura: moja decyzja, większa decyzja, zawsze dokumentuję. Dodaj prawdziwy przykład.'},
+ {id:'d5',cat:'indep',en:'Would you describe yourself as an independent worker or a team player?',pl:'Pracujesz bardziej indywidualnie czy zespołowo?',
+  a:`Both, honestly, but in different ways. I work very independently: give me a problem and I'll own it end-to-end without someone needing to check on me.
+
+At the same time, nothing in our world gets delivered alone. Requirements come from Operations, the build from Technology, the sign-off from someone else. So I'd say I'm independent in how I drive the work, and very much a team player in how I get there. I share what I learn, I ask for help early when I need it, and I'd rather the team succeeds than look good myself.`,
+  tip:'Nie wybieraj jednej strony. Samodzielny w wykonaniu, zespołowy w podejściu.'},
+ {id:'d6',cat:'indep',en:'Tell me about a time you had to figure something out with no one to help you.',pl:'Sytuacja, w której musiałeś sam coś rozpracować?',
+  a:`On the IRM migration to CRIMS I had to build compliance monitoring rules, but I didn't know how rules are coded in the application, and there wasn't anyone who could walk me through it.
+
+So I took the existing rules, studied many of them side by side and worked out the logic and the patterns. I tested my understanding on simple cases before building the real ones. In the end I designed and implemented the monitoring rules myself.
+
+That's how I approach anything new. I don't wait to be trained. I dig in, and once I've done my homework, I ask targeted questions.`,
+  tip:'Twój najlepszy dowód samodzielności i szybkiej nauki.'},
+ {id:'d7',cat:'pm',en:'How would you approach standardising a process across five global windows?',pl:'Jak podszedłbyś do ujednolicenia procesu w 5 global windows?',
+  a:`I'd start by understanding before changing. For each window I'd map how the process actually runs today: the steps, systems, controls, hand-offs, and the reasons behind the differences. Some differences exist for a good reason, like a local regulation, a market practice or a client agreement. Others are just history.
+
+Then I'd separate the two: a common core process for everything that can be the same, and clear, documented variants only where there's a genuine reason. Data helps a lot here. Volumes, errors and turnaround times show where the biggest gains are, so I'd start there instead of trying to change everything at once.
+
+And the key is bringing the windows with you: involving their SMEs early, agreeing the target process together, and piloting in one window before rolling it out. A standard the regions don't own won't hold.`,
+  tip:'To jest sedno pracy zespołu. Struktura: zrozumieć, oddzielić uzasadnione różnice, priorytetyzować danymi, zaangażować regiony.'},
+ {id:'d8',cat:'pm',en:'A client wants a bespoke process that is different from our standard. How do you handle it?',pl:'Klient chce niestandardowego procesu. Co robisz?',
+  a:`First I'd want to understand what the client actually needs, not just what they're asking for. A bespoke request often comes from a specific need, like a reporting format, a timing or a requirement in their home market, and part of it can often be met within the standard process.
+
+For what genuinely can't, I'd assess the impact on operations, on controls, on systems and on the people who'll run it every day. Then I'd present the options internally with their cost and risk, and get a clear decision from the right owner.
+
+If we agree to a bespoke setup, the most important thing is that it's documented and visible: a written requirement, a clear procedure, proper testing, and a flag so downstream teams know this client is different. The worst outcome is a bespoke process that only lives in one person's head.`,
+  tip:'Zespół ma takiego klienta. Nie podawaj nazwy, mów ogólnie.'},
+ {id:'d9',cat:'pm',en:'A key project has slipped and missed its deadline. How would you help get it back on track?',pl:'Projekt nie dowiózł terminu. Jak go ratujesz?',
+  a:`I'd start with an honest picture of where it really is: what's done, what's left, and what actually caused the delay, whether that's scope, dependencies, resources or decisions that weren't made. Then a realistic re-plan with clear milestones and owners, with the critical path and the key dependencies visible.
+
+I'd keep stakeholders informed with a short, regular status: what's done, what's next, what's at risk. No surprises. And I'd look for ways to reduce risk, for example phasing the delivery so the most critical part goes first.
+
+For a data migration in particular, I'd focus on data quality early: validating the migrated data against the source, with SQL where possible, because that's where migrations usually go wrong. It's the same discipline I used on the CRIMS migration.`,
+  tip:'Może nawiązać do migracji SSI. Nie oceniaj, co poszło źle. Pokaż, jak pomożesz.'},
+ {id:'d10',cat:'pm',en:'How do you run a project day to day?',pl:'Jak prowadzisz projekt na co dzień?',
+  a:`I keep it simple and visible. A plan with milestones, owners and dependencies, and a log of risks, issues and decisions. A short regular status for stakeholders, and a clear point where something gets escalated. The tool matters less to me than the discipline. I've mostly used Excel-based trackers and I'll adapt to whatever the team uses.
+
+Day to day, I spend most of my energy on dependencies, because that's where projects slip: chasing Technology, data or sign-offs early, not on the deadline day.`,
+  tip:'Nie deklaruj narzędzi PM, których nie używałeś.'},
+ {id:'d11',cat:'people',en:'How do you work with stakeholders in different regions and time zones?',pl:'Współpraca z regionami i strefami czasowymi?',
+  a:`Mostly through clear writing and good preparation. When you don't share an office or even a time zone, a clear email or a short written summary after a call does a lot of the work. I use the overlap hours for the conversations that need discussion, and I send everything else in writing so nobody waits a day for an answer.
+
+I also try to understand the local context before proposing anything. Form 8A, for example, came from a Hong Kong regulation, so I had to understand the APAC requirement properly first. And at Goldman Sachs I worked with correspondent banks in different countries to resolve payment discrepancies.`},
+ {id:'d12',cat:'people',en:'How do you influence people who don\'t report to you?',pl:'Jak wpływasz na ludzi, którzy Ci nie podlegają?',
+  a:`With facts and by understanding what matters to them. If I need something from another team, I explain why it matters, what happens if it doesn't happen, and I make it as easy as possible for them: a clear ask, the data ready, a realistic date.
+
+Data is my strongest tool. It's hard to argue with a clear analysis of where the problem is. And I build relationships before I need them. The work I did with the Trustee department, which cut their queries by 85%, came from that kind of relationship.`},
+ {id:'d13',cat:'mgr',en:'What kind of manager do you work best with? What do you need from me?',pl:'Z jakim managerem pracujesz najlepiej? Czego potrzebujesz ode mnie?',
+  a:`Someone who gives me clear priorities and the context, the why, and then trusts me to run with it. I don't need close supervision.
+
+What I value is being able to come with a problem and options, get a decision when I need one, and honest feedback, including when something isn't good enough.
+
+In return, you'll always know where my work stands. No surprises, and if something goes wrong, you'll hear it from me first.`,
+  tip:'Zespół mówi, że ona walczy o swoich ludzi. Pokaż, że łatwo Ci zaufać i że to docenisz.'},
+ {id:'d14',cat:'mgr',en:'What would your current manager say about you?',pl:'Co powiedziałby o Tobie obecny manager?',
+  a:`I think they'd say I'm reliable and that I own things: if something is mine, they don't have to worry about it. Probably also that I'm the person who finds the problem nobody else noticed, and who's happy to take on the complex topics.
+
+The recognition I've had points the same way: the Best Performer and Gold Awards at Citi, and the Gratitude awards from the Trustee department for building know-how with them.`,
+  tip:'Mów tylko to, co Twój manager naprawdę mógłby potwierdzić.'},
+ {id:'d15',cat:'self',en:'What is an area you\'re working to develop?',pl:'Nad czym pracujesz u siebie?',
+  a:`Because I like solving problems myself, my instinct is sometimes to dig in on my own for too long before involving others. It usually works, but it isn't always the fastest way, and the team doesn't benefit from what I've learned.
+
+So I've learned to timebox it. If I haven't cracked something in a reasonable time, I bring in the right person with what I've found so far. And I share the solution afterwards, so the next person doesn't have to start from zero.`,
+  tip:'Prawdziwa słabość, która jest odwrotną stroną Twojej mocnej strony, plus konkretne działanie.'},
+ {id:'d16',cat:'self',en:'What would you focus on in your first 90 days?',pl:'Twoje pierwsze 90 dni?',
+  a:`The first month is about learning: the onboarding process end-to-end, how the five windows differ, the systems, and the people. I'd shadow the team and map the process as I learn it, because writing it down is how I understand things.
+
+In the second month I'd want to contribute to something concrete, for example the requirements or UAT on an ongoing project, where my BA background helps straight away.
+
+By three months I'd like to be owning a workstream myself and bringing my first ideas for improvements, based on what I've seen in the data, not just opinions.`},
+ {id:'d17',cat:'self',en:'Where do you see yourself in three to five years?',pl:'Gdzie widzisz siebie za 3–5 lat?',
+  a:`I'd like to be a real SME in onboarding across the windows: the person people come to with the complex cases, and leading bigger cross-regional projects. I'd also like to help newer people in the team grow, the way more experienced colleagues helped me.
+
+What I liked hearing from the team is that people stay for years because they keep learning. That's the kind of place where I'd like to build the next few years.`},
+ {id:'d18',cat:'self',en:'Why should I choose you for this role?',pl:'Dlaczego mam wybrać Ciebie?',
+  a:`Because you'd get someone who takes ownership from day one. I combine business analysis with hands-on delivery, I know Citi's controls and governance, and I understand the downstream cost of a bad setup because I've lived on the receiving end.
+
+I'm also someone who learns fast. Whether it was CRIMS or a new regulation, I worked it out myself. For a team that's standardising five windows and handling bespoke clients, I think that mix of structure, ownership and curiosity is exactly what's needed.`}
+];
+const ASK2 = [
+ {g:'Rola i priorytety',q:'Your team talked about standardising onboarding across the five global windows. What would success look like for that work over the next year?',star:true},
+ {g:'Rola i priorytety',q:'What would be the top priorities for the person in this role in the first six months?',star:true},
+ {g:'Rola i priorytety',q:'How do you balance standardisation with clients who need a bespoke process?'},
+ {g:'Rola i priorytety',q:'Would I own projects end-to-end, and how is the time usually split between project management and analysis?'},
+ {g:'Zespół i współpraca',q:'The team spoke very highly of working with you. How would you describe your management style, and what do you expect from people in your team?',star:true},
+ {g:'Zespół i współpraca',q:'How does the team work with the global windows day to day, and how much direct contact is there with clients?'},
+ {g:'Zespół i współpraca',q:'What is the biggest challenge the team is facing right now?'},
+ {g:'Rozwój',q:'People in the team have been here five or six years. What does growth look like for someone in this team?',star:true},
+ {g:'Zakończenie',q:'Is there anything in my background you\'d like me to clarify, or anything that gives you hesitation?',star:true},
+ {g:'Zakończenie',q:'What are the next steps, and how does the timing usually work for an internal move?'}
+];
+const CHECK2 = [
+ 'Przećwicz nową wersję „Tell me about yourself” (pytanie 1 w etapie 2) na głos.',
+ 'Przygotuj 1 prawdziwy przykład decyzji podjętej bez osoby decyzyjnej (Form 8A lub CRIMS).',
+ 'Przygotuj 1 prawdziwy przykład błędu lub porażki i tego, czego Cię nauczył.',
+ 'Przećwicz odpowiedź o standaryzacji między global windows i o kliencie z procesem bespoke.',
+ 'Zastanów się, co powiesz o swoim obecnym managerze i o tym, czy wie o rekrutacji.',
+ 'Przemyśl termin przejścia i przekazanie obowiązków w Trustee.',
+ 'Wybierz 4–5 pytań do Director (zakładka „Moje pytania”).',
+ 'Ton: ciepły, konkretny, pewny. Pokaż, że można na Tobie polegać.',
+ 'Sprawdź Teams, kamerę i mikrofon. Zaloguj się 5 minut wcześniej.'
 ];
 
 const TECH = [
@@ -750,6 +970,8 @@ const CHECK = [
 // ---------- state ----------
 let rating = LS.get('rating', {});      // id -> again|ok|known
 let notes  = LS.get('notes', {});
+let STAGE  = LS.get('stage', 2);
+let Q = Q1, ASKS = ASK, askKey = 'ask', CHECKS = CHECK, checkKey = 'checks';
 let asked  = LS.get('ask', ASK.map(a=>!!a.star));
 let checks = LS.get('checks', {});
 
@@ -778,7 +1000,7 @@ function statusHtml(id){ const r = rating[id]; if(!r) return '<span class="statu
 // ---------- questions list ----------
 let qFilter = 'all';
 // ---------- TOP 7: most likely questions ----------
-const TOP = {
+const TOP1 = {
   q1:'Prawie pewne: otwiera każdą rozmowę.',
   q2:'Peers z Custody na pewno zapytają, jak Twoje tło (NAV, Trustee) przekłada się na ich pracę.',
   q4:'Klasyczne pytanie praktyków z Custody Implementations. Sprawdza, czy rozumiesz ich świat.',
@@ -787,11 +1009,27 @@ const TOP = {
   q14:'„Desire to improve processes” jest wprost w wymaganiach, a Ty masz mocne liczby.',
   q3:'Luka domenowa to oczywisty temat do sprawdzenia. Lepiej mieć gotową, spokojną odpowiedź.'
 };
-const TOP_ORDER = ['q1','q2','q4','q7','q12','q14','q3'];
-Q.forEach(q=>{ q.top = TOP[q.id] || null; });
+const TOP1_ORDER = ['q1','q2','q4','q7','q12','q14','q3'];
+const TOP2 = {
+  d1:'Prawie pewne: otwiera rozmowę. Nowa wersja z nawiązaniem do tego, co usłyszałeś od zespołu.',
+  d4:'Zespół pytał o to w etapie 1. Director na pewno pogłębi temat.',
+  d8:'Zespół ma klienta z procesem bespoke. To ich codzienny dylemat.',
+  d7:'Sedno pracy zespołu: ujednolicenie 5 global windows.',
+  d5:'Pytali o to w etapie 1. Manager chce wiedzieć, czy dasz sobie radę sam i czy pasujesz do zespołu.',
+  d13:'Typowe pytanie hiring managera o współpracę z nim.',
+  d9:'Migracja SSI nie dowiozła terminu. Pytanie o ratowanie projektu jest bardzo prawdopodobne.'
+};
+const TOP2_ORDER = ['d1','d4','d8','d7','d5','d13','d9'];
+const TOP_INFO = {
+  1:'<b>Top 7 w kolejności przygotowania.</b> To rozmowa z peers z Custody Implementations, więc najpewniej padną: przedstawienie się, przełożenie Twojego doświadczenia na ich pracę, praktyka onboardingu, prowadzenie wdrożenia end-to-end, priorytety, usprawnienia i pytanie o lukę domenową. Jeśli masz mało czasu, opanuj najpierw te 7 pytań, potem historie STAR.',
+  2:'<b>Top 7 na rozmowę z Director, w kolejności przygotowania.</b> Ułożone na podstawie etapu 1: samodzielność, decyzje bez decydenta, standaryzacja między global windows, klienci bespoke, współpraca z managerem i ratowanie opóźnionego projektu. Najpierw te 7, potem STAR i mocne strony.'
+};
+let TOP_ORDER = TOP1_ORDER;
+Q1.forEach(q=>{ q.top = TOP1[q.id] || null; });
+Q2.forEach(q=>{ q.top = TOP2[q.id] || null; });
 
 function renderFilters(el, current, onPick, extra){
-  const opts = [['all','Wszystkie'], ['top','Top 7'], ...Object.entries(CATS), ...(extra||[])];
+  const opts = [['all','Wszystkie'], ['top','Top 7'], ...Object.entries(CATS).filter(([k])=>Q.some(q=>q.cat===k)), ...(extra||[])];
   el.innerHTML = opts.map(([k,v])=>`<button data-k="${k}" class="${k===current?'on':''}">${v}</button>`).join('');
   el.onclick = e=>{ if(e.target.dataset.k){ onPick(e.target.dataset.k); } };
 }
@@ -799,7 +1037,7 @@ function renderQuestions(){
   renderFilters(document.getElementById('qFilters'), qFilter, k=>{qFilter=k;renderQuestions();}, [['again','Do powtórki']]);
   let list = Q.filter(q=> qFilter==='all' || q.cat===qFilter || (qFilter==='top' && q.top) || (qFilter==='again' && rating[q.id]==='again'));
   if(qFilter==='top') list.sort((a,b)=>TOP_ORDER.indexOf(a.id)-TOP_ORDER.indexOf(b.id));
-  const topInfo = document.getElementById('topInfo'); if(topInfo) topInfo.style.display = qFilter==='top' ? 'block' : 'none';
+  const topInfo = document.getElementById('topInfo'); if(topInfo){ topInfo.innerHTML = TOP_INFO[STAGE]; topInfo.style.display = qFilter==='top' ? 'block' : 'none'; }
   document.getElementById('qList').innerHTML = list.map(q=>`
     <div class="card q${q.top?' topq':''}" data-id="${q.id}">
       <div class="qhead" role="button" tabindex="0" aria-expanded="false"><div class="qnum">${Q.indexOf(q)+1}.</div>
@@ -918,7 +1156,7 @@ const STR_PRO = [
  '<b>I know Citi from the inside:</b> 2016–2019 and since 2023, so I can be productive quickly.',
  'Financial Market Broker licence, Alteryx Designer Core and Tableau certified, English C2.'
 ];
-const STR_PITCH = Q.find(q=>q.id==='q18').a;
+const STR_PITCH = Q1.find(q=>q.id==='q18').a;
 const STR_PHRASES = ['I enjoy getting to the bottom of things.', 'I tend to spot the detail that doesn\'t fit.', 'I like breaking a big problem into smaller, manageable pieces.', 'Complexity motivates me rather than slowing me down.', 'If I don\'t know something yet, I\'ll figure it out.', 'Put me on something new and I\'ll find my way in it.','When I own something, I see it through to the end.', 'I\'d rather raise a risk early than explain a delay late.'];
 document.getElementById('strList').innerHTML = STRENGTHS.map((s,i)=>`
   <div class="card"><h3><span class="muted" style="font-variant-numeric:tabular-nums;margin-right:10px">${i+1}.</span>${esc(s.t)}</h3>
@@ -930,14 +1168,14 @@ document.getElementById('strPhrases').innerHTML = STR_PHRASES.map(x=>`<div class
 // ---------- ASK ----------
 function renderAsk(){
   let html='', g='';
-  ASK.forEach((a,i)=>{ if(a.g!==g){ g=a.g; html+=`<h3 style="margin-top:14px">${esc(g)}</h3>`; }
+  ASKS.forEach((a,i)=>{ if(a.g!==g){ g=a.g; html+=`<h3 style="margin-top:14px">${esc(g)}</h3>`; }
     html+=`<label class="check ${asked[i]?'done-sel':''}"><input type="checkbox" data-i="${i}" ${asked[i]?'checked':''}><span>${esc(a.q)} ${a.star?'<span class="pill">polecane</span>':''}</span></label>`; });
   document.getElementById('askList').innerHTML = html;
-  const chosen = ASK.filter((a,i)=>asked[i]);
+  const chosen = ASKS.filter((a,i)=>asked[i]);
   document.getElementById('askCount').textContent = chosen.length;
   document.getElementById('askChosen').innerHTML = chosen.map(a=>`<li style="margin:6px 0">${esc(a.q)}</li>`).join('') || '<li class="muted">Nic nie wybrano</li>';
 }
-document.getElementById('askList').addEventListener('change', e=>{ const i=e.target.dataset.i; if(i!==undefined){ asked[i]=e.target.checked; LS.set('ask',asked); renderAsk(); } });
+document.getElementById('askList').addEventListener('change', e=>{ const i=e.target.dataset.i; if(i!==undefined){ asked[i]=e.target.checked; LS.set(askKey,asked); renderAsk(); } });
 
 // ---------- TECH ----------
 document.getElementById('techList').innerHTML = TECH.map((t,i)=>`
@@ -947,16 +1185,16 @@ document.getElementById('techList').addEventListener('click', e=>{ const h=e.tar
 
 // ---------- CHECKLIST ----------
 function renderChecks(){
-  document.getElementById('checkList').innerHTML = CHECK.map((c,i)=>`<label class="check ${checks[i]?'done':''}"><input type="checkbox" data-c="${i}" ${checks[i]?'checked':''}><span>${esc(c)}</span></label>`).join('');
+  document.getElementById('checkList').innerHTML = CHECKS.map((c,i)=>`<label class="check ${checks[i]?'done':''}"><input type="checkbox" data-c="${i}" ${checks[i]?'checked':''}><span>${esc(c)}</span></label>`).join('');
 }
-document.getElementById('checkList').addEventListener('change', e=>{ const i=e.target.dataset.c; if(i!==undefined){ checks[i]=e.target.checked; LS.set('checks',checks); renderChecks(); } });
+document.getElementById('checkList').addEventListener('change', e=>{ const i=e.target.dataset.c; if(i!==undefined){ checks[i]=e.target.checked; LS.set(checkKey,checks); renderChecks(); } });
 
 // ---------- LISTEN (text-to-speech) ----------
 const TTS = window.speechSynthesis;
 const lsEl = id=>document.getElementById('ls'+id);
 const lsCfg = Object.assign({src:'top', mode:'qa', rate:1, pause:10, voice:'', loop:true, shuffle:false, tips:false}, LS.get('ls', {}));
 let lsItems = [], lsIdx = 0, lsGen = 0, lsPlaying = false, lsVoices = [], actx = null, lsSrcNode = null;
-const LS_SRC = [['top','Top 7'], ['all','Wszystkie 21 pytań'], ['star','STAR stories (gotowe odpowiedzi)'], ['strengths','Mocne strony']];
+const LS_SRC = [['top','Top 7'], ['all','Wszystkie pytania z etapu'], ['star','STAR stories (gotowe odpowiedzi)'], ['strengths','Mocne strony']];
 const LS_MODE = [['qa','Pytanie → przerwa → odpowiedź'], ['q','Same pytania (sprawdź się)'], ['a','Jak audiobook (bez przerwy)']];
 function lsSave(){ LS.set('ls', lsCfg); }
 function lsShuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
@@ -1077,8 +1315,33 @@ function lsReset(){ const was = lsPlaying; lsHalt(); lsBuild(); lsIdx = 0; lsRen
   lsEl('Next').onclick = ()=>jump(1); lsEl('Prev').onclick = ()=>jump(-1);
 })();
 
+// ---------- stage switch ----------
+const SUB = {
+  1:'Custody Implementations · Etap 1: Peer &amp; Technical Fit · 45 min · VP Lead Analysts (Warszawa &amp; Olsztyn)',
+  2:'Custody Implementations · Etap 2: rozmowa z Director (hiring manager)'
+};
+function setStage(s, init){
+  STAGE = s; LS.set('stage', s);
+  const two = s===2;
+  Q = two ? Q2 : Q1; TOP_ORDER = two ? TOP2_ORDER : TOP1_ORDER;
+  ASKS = two ? ASK2 : ASK; askKey = two ? 'ask2' : 'ask'; asked = LS.get(askKey, ASKS.map(a=>!!a.star));
+  CHECKS = two ? CHECK2 : CHECK; checkKey = two ? 'checks2' : 'checks'; checks = LS.get(checkKey, {});
+  document.getElementById('subTxt').innerHTML = SUB[s];
+  document.querySelectorAll('#stageSw button').forEach(b=>b.classList.toggle('on', +b.dataset.s===s));
+  tabs.querySelectorAll('button').forEach(b=>{ b.hidden = !b.dataset.st.includes(String(s)); });
+  qFilter = 'all'; if(!['top','all','notknown'].includes(trFilter)) trFilter = 'top';
+  stopTimer(); cur = null; trQ.textContent = 'Kliknij „Losuj pytanie”, żeby zacząć.'; document.getElementById('trQpl').textContent = ''; document.getElementById('trCat').textContent = '—';
+  document.getElementById('trAnswer').style.display = 'none'; document.getElementById('trRate').style.display = 'none';
+  document.getElementById('trStart').disabled = true; document.getElementById('trReveal').disabled = true; document.getElementById('trCount').textContent = '';
+  renderQuestions(); renderTrFilters(); renderAsk(); renderChecks(); updateProgress();
+  lsReset();
+  const curTab = LS.get('tab','start'), btn = tabs.querySelector(`button[data-t="${curTab}"]`);
+  showTab(btn && !btn.hidden ? curTab : (two ? 'brief2' : 'start'));
+}
+document.getElementById('stageSw').onclick = e=>{ const s = +e.target.dataset.s; if(s && s!==STAGE) setStage(s); };
+
 // ---------- init ----------
-renderQuestions(); renderTrFilters(); renderAsk(); renderChecks(); updateProgress();
+setStage(STAGE, true);
 document.addEventListener('keydown', e=>{
   if(!document.getElementById('p-trainer').classList.contains('on') || e.target.tagName==='TEXTAREA') return;
   if(e.key==='n') document.getElementById('trNext').click();
