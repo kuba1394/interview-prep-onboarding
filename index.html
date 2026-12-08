@@ -49,8 +49,9 @@ h1{font-family:var(--serif);font-weight:400;font-size:2.25rem;line-height:1.1;le
 .theme-t{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;width:36px;height:36px;cursor:pointer;font:inherit;font-size:1rem}
 
 /* tabs: underline style */
-nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:32px;scrollbar-width:none}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:0 4px;border-bottom:1px solid var(--line);margin-bottom:32px;scrollbar-width:none}
 nav.tabs::-webkit-scrollbar{display:none}
+@media (max-width:640px){nav.tabs{position:static}}
 nav.tabs button{flex:0 0 auto;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);padding:12px 10px 10px;font:inherit;font-size:.9375rem;font-weight:500;cursor:pointer;margin-bottom:-1px}
 nav.tabs button.on{color:var(--ink);border-bottom-color:var(--ink)}
 
