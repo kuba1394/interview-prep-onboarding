@@ -162,6 +162,7 @@ button,summary,label{-webkit-tap-highlight-color:transparent}
   <button data-t="listen">Słuchaj</button>
   <button data-t="questions">Pytania i odpowiedzi</button>
   <button data-t="star">STAR stories</button>
+  <button data-t="strengths">Mocne strony</button>
   <button data-t="ask">Moje pytania</button>
   <button data-t="tech">Techniczne</button>
   <button data-t="checklist">Checklista</button>
@@ -437,6 +438,27 @@ button,summary,label{-webkit-tap-highlight-color:transparent}
   <div id="starList"></div>
 </section>
 
+<!-- STRENGTHS -->
+<section class="panel" id="p-strengths">
+  <div class="card">
+    <h2>My strengths</h2>
+    <p class="muted small">Każda mocna strona ma dowód z CV. Na rozmowie nie wymieniaj samych przymiotników, zawsze dodaj jeden konkretny przykład. Całość możesz też odsłuchać w zakładce „Słuchaj”.</p>
+  </div>
+  <div id="strList"></div>
+  <div class="card">
+    <h3>What I bring professionally</h3>
+    <ul id="strPro" style="margin:8px 0 0;padding-left:20px"></ul>
+  </div>
+  <div class="card">
+    <h3>Ready answer: “What are your key strengths?” (≈60 s)</h3>
+    <div class="answer" id="strPitch"></div>
+  </div>
+  <div class="card">
+    <h3>Phrases worth using</h3>
+    <div id="strPhrases"></div>
+  </div>
+</section>
+
 <!-- ASK -->
 <section class="panel" id="p-ask">
   <div class="card">
@@ -540,7 +562,7 @@ const CATS = {
 };
 const Q = [
  {id:'q1',cat:'intro',en:'Tell us about yourself — and why Custody Implementations / Client Onboarding?',pl:'Opowiedz o sobie i dlaczego ta rola?',
-  a:`I have around 10 years of experience in Investment Banking Operations and change, with a significant part of my career at Citi — currently as a Senior Business Analyst in the Trustee area — and supervisory and analytical roles at Goldman Sachs. My core strength is bridging Operations, Technology and external stakeholders to deliver operational and regulatory change: authoring BRDs, designing UAT scenarios and driving process automation.
+  a:`I have around 10 years of experience in Investment Banking Operations and change, with a significant part of my career at Citi — currently as a Senior Business Analyst in the Trustee area — and supervisory and analytical roles at Goldman Sachs. I'm a natural problem-solver: I think in a very structured way, I tend to spot the details others miss, and complex problems motivate me rather than slow me down. That's what lets me bridge Operations, Technology and external stakeholders to deliver operational and regulatory change: authoring BRDs, designing UAT scenarios and driving process automation.
 
 Some of the key initiatives I've worked on include the APAC Form 8A process, Transfer Agency and TA Payments, and the IRM migration from MIG21 to CRIMS.
 
@@ -615,7 +637,14 @@ In Custody Implementations I'd bring the same mindset — standardising onboardi
   a:`Being a reliable point of reference in a defined area: understanding the process, its purpose, data, controls, dependencies and known risks. Explaining complex topics clearly, challenging assumptions constructively — and knowing when a question needs another specialist. I'd expect to build that in onboarding as I learn the team's processes; today I'd say I'm that person for Trustee data flows and Form 8A.`,
   tip:'SME nie znaczy, że wiesz wszystko i podejmujesz każdą decyzję.'},
  {id:'q18',cat:'self',en:'What are your main strengths?',pl:'Twoje mocne strony?',
-  a:`Three. First, I combine operational understanding of custody and fund data with analytical skills, including SQL. Second, I translate complex requirements into structured documentation and testable outcomes. Third, I work effectively across Operations and Technology and stay involved through UAT and go-live, rather than treating the BRD as the end of my job.`},
+  a:`I'd say my biggest strength is problem-solving. I think in a very structured way. When something doesn't work, I break it down, find the real cause, and usually see a few ways to fix it fairly quickly.
+
+Related to that, I'm quite observant. After years in reconciliations and NAV, I tend to notice the small things that don't add up, like a data break or a dependency nobody mentioned, before they become a problem. In onboarding that matters, because a missed detail at setup shows up later as a break or a client escalation.
+
+And honestly, I'm motivated by complexity. I'm at my best when something is new and hard. The Form 8A regulatory process in Hong Kong was a good example: no existing process, I owned it from requirements through UAT sign-off.
+
+On top of that I'm hard-working and good at prioritising. I usually run several initiatives next to BAU, so I've learned to focus on hard deadlines and blockers first and raise risks early.`,
+  tip:'Około 60 sekund. Pełna lista z dowodami z CV jest w zakładce „Mocne strony”.'},
  {id:'q19',cat:'self',en:'What would you need to develop in this role?',pl:'Czego musiałbyś się nauczyć?',
   a:`The specific onboarding operating model — products, client types, controls, systems and regulatory touchpoints. I'd map the end-to-end process, review procedures and past requirements, meet key SMEs and understand current issues and metrics. Having moved between reconciliations, NAV, derivatives, treasury and trustee, I'm confident I can build that knowledge quickly.`},
  {id:'q20',cat:'self',en:'Why should we select you?',pl:'Dlaczego mamy wybrać Ciebie?',
@@ -859,6 +888,42 @@ document.getElementById('starList').innerHTML = STAR.map(s=>`
   <textarea data-star="${s.id}" style="margin-top:10px;min-height:70px" placeholder="My own details: a specific decision, defect found in UAT, outcome…">${esc(notes[s.id]||'')}</textarea></div>`).join('');
 document.getElementById('starList').addEventListener('input', e=>{ const id=e.target.dataset.star; if(id){ notes[id]=e.target.value; LS.set('notes',notes);} });
 
+// ---------- STRENGTHS ----------
+const STRENGTHS = [
+ {t:'Problem-solving', d:`I enjoy untangling problems, and I get to a workable solution quickly. When something breaks or doesn't add up, I break it down, find the root cause and fix it, rather than patching the symptom.`,
+  p:`At Goldman Sachs Treasury I investigated SWIFT messages and worked with correspondent banks to trace where unidentified funds came from. At Citi I built a stock reconciliation tool that cut daily reconciliation time by 70%.`},
+ {t:'Structured, logical thinking', d:`I approach things step by step: what we have, what we need, what's missing, and in what order. That's how I turn a vague requirement into something Technology can build and Operations can test.`,
+  p:`End-to-end delivery of Transfer Agency and TA Payments, from BRD through UAT scenario design to sign-off. External-to-internal file mappings in Xceptor, where one wrong field breaks the reconciliation.`},
+ {t:'Attention to detail: I spot what others miss', d:`I'm very observant. I notice small inconsistencies, such as a break in the data, a gap in a process or a dependency nobody has mentioned, often before they turn into an issue. Six years in reconciliations, NAV and settlements trained me to look for the thing that doesn't fit.`,
+  p:`I use SQL to validate requirements and find dependencies early. At Goldman Sachs I identified system and process inefficiencies in equity derivatives settlement and fixed them with Alteryx and SQL.`},
+ {t:'Quick to find several options', d:`When I hit a problem, I don't stop at the first answer. I usually see a few ways to solve it and can weigh them up fast.`,
+  p:`A client automation that cut a manual process by 90%, which won the Citi Gold Award. BAU automations at Goldman Sachs that saved about three hours of processing a day.`},
+ {t:'Motivated by complexity', d:`Difficult, messy problems give me energy. I'm at my best when something is new, complex or has no ready answer, and I have to figure it out and prove I can deliver.`,
+  p:`I independently led the new Hong Kong regulatory process, Form 8A, from requirements to UAT sign-off. I owned the IRM migration from MIG21 to CRIMS, including the compliance monitoring rules.`},
+ {t:'Driven and hard-working', d:`I'm highly motivated and I take ownership. If something is mine, I see it through to the end.`,
+  p:`Ten-plus Alteryx, SQL and Tableau projects owned end-to-end at Goldman Sachs. Best in Class Execution at Goldman Sachs, and a Best Performer award at Citi.`},
+ {t:'Prioritisation', d:`I can juggle several initiatives alongside BAU without losing control. I prioritise by hard deadlines and by what is blocking other people, flag risks early, and talk to stakeholders before something slips, not after.`,
+  p:`In Trustee I run several change initiatives in parallel with day-to-day work.`}
+];
+const STR_PRO = [
+ '<b>10 years across the fund services chain:</b> reconciliations, NAV, fund trade, derivatives settlement, treasury, Trustee. I understand how a mistake upstream shows up downstream, which is exactly what onboarding needs.',
+ '<b>End-to-end delivery:</b> requirements, BRD, UAT design and execution, sign-off, go-live.',
+ '<b>Regulatory change:</b> Form 8A for Hong Kong, investment compliance monitoring rules in CRIMS.',
+ '<b>Data and automation:</b> SQL, Alteryx, Tableau, Xceptor, Multifonds, CRIMS, Appian. I check things in the data myself.',
+ '<b>Bridging Operations, Technology and external parties:</b> I speak both the business and the technical language.',
+ '<b>Building know-how:</b> work with the Trustee department that cut queries by 85% (Citi Gratitude Sapphire &amp; Platinum).',
+ '<b>I know Citi from the inside:</b> 2016–2019 and since 2023, so I can be productive quickly.',
+ 'Financial Market Broker licence, Alteryx Designer Core and Tableau certified, English C2.'
+];
+const STR_PITCH = Q.find(q=>q.id==='q18').a;
+const STR_PHRASES = ['I enjoy getting to the bottom of things.', 'I tend to spot the detail that doesn\'t fit.', 'I like breaking a big problem into smaller, manageable pieces.', 'Complexity motivates me rather than slowing me down.', 'When I own something, I see it through to the end.', 'I\'d rather raise a risk early than explain a delay late.'];
+document.getElementById('strList').innerHTML = STRENGTHS.map((s,i)=>`
+  <div class="card"><h3><span class="muted" style="font-variant-numeric:tabular-nums;margin-right:10px">${i+1}.</span>${esc(s.t)}</h3>
+  <p style="max-width:68ch">${esc(s.d)}</p><p class="small muted" style="max-width:68ch"><b>Proof:</b> ${esc(s.p)}</p></div>`).join('');
+document.getElementById('strPro').innerHTML = STR_PRO.map(x=>`<li style="margin:6px 0">${x}</li>`).join('');
+document.getElementById('strPitch').innerHTML = md(STR_PITCH);
+document.getElementById('strPhrases').innerHTML = STR_PHRASES.map(x=>`<div class="msg">“${esc(x)}”</div>`).join('');
+
 // ---------- ASK ----------
 function renderAsk(){
   let html='', g='';
@@ -888,13 +953,15 @@ const TTS = window.speechSynthesis;
 const lsEl = id=>document.getElementById('ls'+id);
 const lsCfg = Object.assign({src:'top', mode:'qa', rate:1, pause:10, voice:'', loop:true, shuffle:false, tips:false}, LS.get('ls', {}));
 let lsItems = [], lsIdx = 0, lsGen = 0, lsPlaying = false, lsVoices = [], actx = null, lsSrcNode = null;
-const LS_SRC = [['top','Top 7'], ['all','Wszystkie 21 pytań'], ['star','STAR stories (gotowe odpowiedzi)']];
+const LS_SRC = [['top','Top 7'], ['all','Wszystkie 21 pytań'], ['star','STAR stories (gotowe odpowiedzi)'], ['strengths','Mocne strony']];
 const LS_MODE = [['qa','Pytanie → przerwa → odpowiedź'], ['q','Same pytania (sprawdź się)'], ['a','Jak audiobook (bez przerwy)']];
 function lsSave(){ LS.set('ls', lsCfg); }
 function lsShuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function lsBuild(){
   let items;
   if(lsCfg.src==='star') items = STAR.map((s,i)=>({q:s.title, qs:'Story '+(i+1)+'. '+s.title, a:s.ans, tip:null}));
+  else if(lsCfg.src==='strengths') items = [{q:'What are your key strengths?', qs:'What are your key strengths?', a:STR_PITCH, tip:null},
+    ...STRENGTHS.map((s,i)=>({q:s.t, qs:'Strength '+(i+1)+'. '+s.t+'.', a:s.d+'\n\nProof: '+s.p, tip:null}))];
   else {
     const src = lsCfg.src==='top' ? TOP_ORDER.map(id=>Q.find(q=>q.id===id)) : Q;
     items = src.map(q=>({q:q.en, qs:'Question '+(Q.indexOf(q)+1)+'. '+q.en, a:q.a, tip:q.tip||null}));
